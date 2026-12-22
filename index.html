@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>B7 Wuppertal</title>
+<meta name="description" content="Das Fahrspiel für alle aus dem Tal. Closed Alpha.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="B7">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<style>
+@font-face{font-family:JBM;src:url(jbmono.woff) format("woff");font-weight:100 800;font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:none}
+#tor{position:fixed;inset:0;z-index:1000;color:#f3f5f8;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .9s ease;-webkit-user-select:none;user-select:none}
+#tor.aus{opacity:0;pointer-events:none}
+#tal{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lage{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 15vh) 28px 0;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.lage[hidden]{display:none}
+.weg{opacity:0;transform:translateY(-10px);pointer-events:none}
+.zeichen{width:76px;height:auto;margin-bottom:22px}
+h1{font-size:clamp(26px,7.4vw,38px);line-height:1.14;font-weight:750;letter-spacing:-.025em;text-wrap:balance}
+.klein{font-size:14px;line-height:1.5;color:#9aa6b8;margin-top:10px;max-width:30ch}
+form{margin-top:26px;width:min(320px,100%)}
+input{width:100%;height:60px;border:0;border-bottom:2px solid rgba(255,255,255,.22);border-radius:0;background:transparent;color:#fff;font:600 30px/1 JBM,ui-monospace,Menlo,monospace;letter-spacing:.32em;text-indent:.32em;text-align:center;text-transform:uppercase;outline:0;-webkit-user-select:text;user-select:text;transition:border-color .2s}
+input:focus{border-color:#fc0}
+input::placeholder{color:rgba(255,255,255,.16)}
+button{margin-top:20px;width:100%;height:54px;border:0;border-radius:16px;background:#fc0;color:#111;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:transform .12s,opacity .2s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.35}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#hinweis{min-height:22px;margin-top:14px;font-size:14px;color:#ffb39a}
+.wackeln{animation:w .4s}
+@keyframes w{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fuss{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center;font-size:12px;color:#7d8899;transition:opacity .6s}
+.fuss a{color:inherit;text-decoration:none}
+.fuss .t{font-family:JBM,ui-monospace,monospace;font-weight:600;letter-spacing:-.02em;color:#c3ccd9}
+.fuss .t i{font-style:normal;color:#fc0}
+#fuss{line-height:1.9}
+#ds{position:absolute;inset:0;overflow:auto;background:rgba(5,7,13,.94);padding:calc(env(safe-area-inset-top) + 40px) 26px calc(env(safe-area-inset-bottom) + 30px)}
+#ds[hidden]{display:none}
+#ds>div{max-width:480px;margin:0 auto}
+#ds h2{font-size:24px;letter-spacing:-.02em;margin-bottom:14px}
+#ds p{font-size:15px;line-height:1.55;color:#c3ccd9;margin-bottom:14px}
+#ds a{color:#fc0}
+#satz{min-height:3.6em;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#satz.da{opacity:1;transform:none}
+#lauf{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 64px);width:120px;height:2px;margin-left:-60px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;transition:opacity .6s}
+#lauf i{display:block;height:100%;width:100%;background:#fc0;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
+@media (max-height:560px){.lage{padding-top:calc(env(safe-area-inset-top) + 5vh)}.zeichen{width:54px;margin-bottom:12px}form{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="tor">
+  <canvas id="tal" aria-hidden="true"></canvas>
+  <div class="lage" id="eingang" hidden>
+    <svg class="zeichen" viewBox="0 0 64 58" aria-label="B7"><g transform="translate(0 -5)"><path d="M2.2 54.4L14.4 12.4H49.6L61.8 54.4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.4 12V23M39.6 12V23" fill="none" stroke="#fff" stroke-width="4.2"/><rect x="15.2" y="21.6" width="33.6" height="26.6" rx="6.3" fill="#fc0"/><path d="M20.8 28.2H24.29A3.35 3.35 0 0 1 24.29 34.9H20.8M24.29 34.9H24.82A3.35 3.35 0 0 1 24.82 41.6H20.8V28.2M35.09 28.2H43.39L37.83 41.6" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+    <h1>Closed Alpha</h1>
+    <p class="klein">Dein Code bringt dich rein.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <input id="code" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7" placeholder="······" aria-label="Zugangscode">
+      <button id="rein" disabled>Reinfahren</button>
+      <p id="hinweis" role="status"></p>
+    </form>
+  </div>
+  <div class="lage" id="gruss" hidden><h1 id="satz" aria-live="polite"></h1></div>
+  <div id="lauf"><i></i></div>
+  <p class="fuss" id="fuss"><span id="misst">Wir messen, wie flüssig das Spiel auf deinem Gerät läuft.<br></span><a class="t" href="https://talfahrt.dev">talfahrt<i>.</i>dev</a> · <a href="https://talfahrt.dev/impressum/">Impressum</a> · <a href="#datenschutz" id="dsAuf">Datenschutz</a></p>
+  <div id="ds" role="dialog" aria-modal="true" aria-labelledby="dsT" hidden><div>
+    <h2 id="dsT">Datenschutz</h2>
+    <p>Wenn du deinen Code eingibst, speichern wir den Code, eine zufällige Kennung und technische Angaben zu deinem Gerät. In der Testfahrt und beim Spielen kommen Messwerte dazu: Gerätemodell, Browser, Bildschirm, Grafikchip, Akkustand, Ladezeiten und Bildrate. Damit machen wir das Spiel auf vielen Geräten flüssig (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Nach Name, E-Mail-Adresse oder Standort fragen wir nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung und deine Einstellungen liegen in deinem Browser.</p>
+    <p>Die Daten liegen bei Supabase in Frankfurt. Die Seite selbst liefert GitHub Pages aus, dabei verarbeitet GitHub deine IP-Adresse.</p>
+    <p>Auskunft oder löschen: <a href="mailto:hallo@talfahrt.dev">hallo@talfahrt.dev</a>. Du kannst dich auch bei einer Aufsichtsbehörde beschweren.</p>
+    <button type="button" id="dsZu">Schließen</button>
+  </div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.5.1-e43760', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
+  const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
+
+  // --- Das Tal bei Nacht: Haenge mit Fenstern, Wupper, Schwebebahn. Laeuft im Worker, damit es beim Laden des Spiels nicht ruckelt ---
+  const Tal = function (cv, W, H, dpr) {
+    const g = cv.getContext('2d'), raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16); let S = null, wach = .12, ziel = .12, t0 = performance.now(), zuletzt = t0, zugAb = 1e9, an = true;
+    const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    function bauen() {
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const R = rng(7), wasser = H * .845; S = { wasser, huegel: [], schiene: H * .655 };
+      [[.52, .060, '#0e1626', 95], [.60, .050, '#0a111e', 120], [.70, .034, '#070c16', 90]].forEach(([b, a, farbe, n], k) => {
+        const f = x => H * (b - a * (Math.sin(x / W * 3.1 + k * 2.1) + .55 * Math.sin(x / W * 6.7 + k * 4.3) + .25 * Math.sin(x / W * 15 + k))), L = []; const m = Math.round(n * Math.max(.8, W / 420));
+        for (let i = 0; i < m; i++) { const x = R() * W, y0 = f(x) + 6 + R() * R() * (H * (.155 - .02 * k)); if (y0 > wasser - 8) continue; L.push({ x, y: y0, r: .55 + R() * .75 + k * .12, c: R() < .78 ? (R() < .5 ? '255,205,140' : '255,224,178') : R() < .5 ? '205,226,255' : '255,168,92', an: .10 + .75 * (x / W) + R() * .22, p: R() * 6.28, h: .5 + R() * .5 }); }
+        const P = []; for (let x = 0; x <= W + 6; x += 6) P.push([x, f(x)]); S.huegel.push({ P, farbe, L }); });
+      const v = Math.max(92, W / 5.2); S.st = []; for (let x = -v * .35; x < W + v; x += v) S.st.push(x);
+    }
+    const yS = x => S.schiene + Math.sin(x / W * 3.0 + .6) * 5;
+    function zug(x, a) { // drei Teile, Fenster hell, haengt unter der Schiene
+      const w = Math.min(168, W * .42), h = w * .155, T = [[0, .335], [.345, .31], [.665, .335]]; g.save(); g.globalAlpha = a;
+      T.forEach(([u, b], k) => { const X = x + u * w, B = b * w, y = yS(X + B / 2) + 7; g.fillStyle = '#93a3b0'; g.fillRect(X + B * .24, y - 7, 2, 8); g.fillRect(X + B * .72, y - 7, 2, 8); const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#3f9ab6'); gr.addColorStop(1, '#1d5f78'); g.fillStyle = gr; g.beginPath(); const rl = k === 0 ? h * .42 : 2, rr = k === 2 ? h * .42 : 2; if (g.roundRect) g.roundRect(X, y, B, h, [rl, rr, rr * .5, rl * .5]); else g.rect(X, y, B, h); g.fill(); g.fillStyle = '#ffe3b0'; const n = 5; for (let i = 0; i < n; i++) { const fw = B / n * .72, fx = X + B * .05 + i * (B * .92 / n); g.fillRect(fx, y + h * .20, fw, h * .40); } });
+      const xr = x + w, yr = yS(xr) + 7 + h * .72, l = g.createRadialGradient(xr, yr, 0, xr, yr, 46); l.addColorStop(0, 'rgba(255,240,205,.85)'); l.addColorStop(.12, 'rgba(255,236,196,.28)'); l.addColorStop(1, 'rgba(255,236,196,0)'); g.fillStyle = l; g.fillRect(xr - 46, yr - 46, 92, 92); g.restore();
+    }
+    function szene(t, spiegel) {
+      for (const h of S.huegel) { g.fillStyle = h.farbe; g.beginPath(); g.moveTo(0, S.wasser); for (const p of h.P) g.lineTo(p[0], p[1]); g.lineTo(W + 6, S.wasser); g.closePath(); g.fill(); for (const l of h.L) { const a = Math.max(0, Math.min(1, (wach - l.an) * 5)) * l.h * (.86 + .14 * Math.sin(t * .9 + l.p)); if (a < .02) continue; g.fillStyle = `rgba(${l.c},${(a * .16).toFixed(3)})`; g.beginPath(); g.arc(l.x, l.y, l.r * 4, 0, 7); g.fill(); g.fillStyle = `rgba(${l.c},${a.toFixed(3)})`; g.beginPath(); g.arc(l.x, l.y, l.r, 0, 7); g.fill(); } }
+      if (!spiegel) { g.strokeStyle = '#25343a'; g.lineWidth = 2.4; g.lineCap = 'round'; for (const x of S.st) { const y = yS(x), f = S.wasser + 3; g.beginPath(); g.moveTo(x - 15, f); g.lineTo(x - 3.4, y - 9); g.lineTo(x + 3.4, y - 9); g.lineTo(x + 15, f); g.stroke(); } }
+      g.strokeStyle = '#3a4d50'; for (const [o, b] of [[0, 2.2], [-9, 1.4]]) { g.lineWidth = b; g.beginPath(); for (let x = -4; x <= W + 8; x += 8) x < 0 ? g.moveTo(x, yS(x) + o) : g.lineTo(x, yS(x) + o); g.stroke(); } g.lineWidth = .9; g.beginPath(); for (let x = -4, k = 0; x < W + 12; x += 12, k++) { g.moveTo(x, yS(x) + (k & 1 ? 0 : -9)); g.lineTo(x + 12, yS(x + 12) + (k & 1 ? -9 : 0)); } g.stroke();
+      const d = t - zugAb; if (d > 0) { const w = Math.min(168, W * .42), v = Math.max(46, W / 9.5), len = W + w + 60, x = -w - 30 + (d * v) % (len * 1.35); if (x < W + 40) zug(x, 1); }
+    }
+    function bild() {
+      if (!an) return; raf(bild); const n = performance.now(), t = (n - t0) / 1000; wach += (ziel - wach) * (1 - Math.exp(-Math.min(.5, (n - zuletzt) / 1000) * .62)); zuletzt = n; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const s = g.createLinearGradient(0, 0, 0, S.wasser); s.addColorStop(0, '#05070d'); s.addColorStop(.52, '#0a1120'); s.addColorStop(.76, `rgb(${22 + 26 * wach | 0},${26 + 18 * wach | 0},${42 + 6 * wach | 0})`); s.addColorStop(1, '#0a0f1a'); g.fillStyle = s; g.fillRect(0, 0, W, H); szene(t, false);
+      g.save(); g.beginPath(); g.rect(0, S.wasser, W, H - S.wasser); g.clip(); g.fillStyle = '#04070d'; g.fillRect(0, S.wasser, W, H); g.globalAlpha = .34; g.translate(0, 2 * S.wasser); g.scale(1, -1); szene(t, true); g.restore();
+      const k = g.createLinearGradient(0, S.wasser, 0, H); k.addColorStop(0, 'rgba(4,7,13,.10)'); k.addColorStop(1, 'rgba(4,7,13,.94)'); g.fillStyle = k; g.fillRect(0, S.wasser, W, H - S.wasser); g.fillStyle = 'rgba(4,7,13,.30)'; for (let y = S.wasser + 3, i = 0; y < H; y += 5 + i * .55, i++) g.fillRect(0, y + Math.sin(t * 1.1 + i) * 1.4, W, 1.2 + i * .10);
+    }
+    bauen(); raf(bild); return { gr(w, h, d) { W = w; H = h; dpr = d; bauen(); }, ziel(v) { ziel = v; }, zug(s) { zugAb = (performance.now() - t0) / 1000 + s; }, aus() { an = false; } };
+  };
+  const tal = (() => {
+    const c = $('tal'), mass = () => [c.clientWidth || innerWidth, c.clientHeight || innerHeight, Math.min(2, window.devicePixelRatio || 1)]; let sag, w = null;
+    try { if (!c.transferControlToOffscreen || !window.Worker) throw 0; w = new Worker(URL.createObjectURL(new Blob(['const Tal=' + Tal + ';let T;onmessage=e=>{const[f,...a]=e.data;if(f==="neu")T=Tal(...a);else T[f](...a)}'], { type: 'text/javascript' }))); const o = c.transferControlToOffscreen(); w.postMessage(['neu', o, ...mass()], [o]); sag = (...a) => w.postMessage(a); } catch (e) { const T = Tal(c, ...mass()); sag = (f, ...a) => T[f](...a); }
+    const gr = () => sag('gr', ...mass()); addEventListener('resize', gr); return { sag, ende() { removeEventListener('resize', gr); if (w) w.terminate(); else sag('aus'); } };
+  })();
+
+  // --- Spiel holen, entschluesseln, unter der Animation starten ------------------------------------------------
+  const lauf = v => { $('lauf').firstElementChild.style.transform = 'scaleX(' + v + ')'; };
+  async function holen() {
+    const r = await fetch('spiel.bin?v=' + VER); if (!r.ok) throw new Error('Datei'); const n = +r.headers.get('content-length') || 6e6; if (!r.body) return new Uint8Array(await r.arrayBuffer()); const L = []; let m = 0; const q = r.body.getReader(); for (;;) { const { done, value } = await q.read(); if (done) break; L.push(value); m += value.length; lauf(Math.min(.86, m / n * .86)); } const o = new Uint8Array(m); let i = 0; for (const a of L) { o.set(a, i); i += a.length; } return o;
+  }
+  async function spiel(schluessel, token) {
+    $('lauf').style.opacity = 1; const D = await (holen.p || (holen.p = holen())), roh = Uint8Array.from(atob(schluessel), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', roh, 'AES-GCM', false, ['decrypt']), P = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: D.subarray(4, 16) }, k, D.subarray(16)));
+    const kl = new DataView(P.buffer).getUint32(0, true), K = JSON.parse(new TextDecoder().decode(P.subarray(4, 4 + kl))), teil = q => P.subarray(4 + kl + q[0], 4 + kl + q[0] + q[1]), text = q => new TextDecoder().decode(teil(q)); const A = {}; for (const n in K.daten) A[n] = K.daten[n][2] === 'json' ? JSON.parse(text(K.daten[n])) : URL.createObjectURL(new Blob([teil(K.daten[n])], { type: K.daten[n][2] }));
+    window.ASSETS = A; window.ALPHA = { token, version: VER, messen: (art, d) => ruf('b7_messung', { p_token: token, p_version: VER, p_art: art, p_daten: d }).catch(() => false) }; const st = document.createElement('style'); st.textContent = text(K.css); document.head.appendChild(st); const w = document.createElement('div'); w.id = 'spiel'; w.innerHTML = text(K.html); document.body.insertBefore(w, $('tor')); lauf(.92); await warte(60);
+    for (const q of K.js) { const s = document.createElement('script'); s.textContent = text(q); document.body.appendChild(s); await warte(0); }
+    for (let i = 0; i < 1200 && !window.READY && !window.FAILED; i++) await warte(50); if (!window.READY) throw new Error(window.FAILED || 'Start'); lauf(1);
+  }
+  const satz = async (s, ms) => { const e = $('satz'); e.classList.remove('da'); await warte(650); e.textContent = s; await warte(40); e.classList.add('da'); await warte(ms); };
+  const oeffnen = () => { $('lauf').style.opacity = 0; $('tor').classList.add('aus'); setTimeout(() => { tal.ende(); $('tor').remove(); }, 950); };
+
+  async function neu(a, token) { // erster Besuch: Lichter gehen an, die Bahn kommt, danke sagen, dann kurze Testfahrt
+    $('eingang').classList.add('weg'); $('misst').hidden = true; $('fuss').style.opacity = .55; const s = spiel(a.schluessel, token); s.catch(() => { }); await warte(500); $('eingang').hidden = true; $('gruss').hidden = false; tal.sag('ziel', 1.3); tal.sag('zug', 1.6);
+    await satz('Willkommen im Tal.', 2900); await satz(a.fuer ? `Schön, dass du da bist, ${a.fuer}.` : `Du bist Nummer ${a.nr}.`, 2900); await satz('Danke, dass du die Closed Alpha mitfährst.', 3600); const f = Promise.race([s.then(() => 1), warte(100).then(() => 0)]); if (!await f) { await satz('Dein Auto wird noch vorgewärmt.', 1200); } await s; await satz('Kurze Testfahrt. Lehn dich zurück.', 2300); $('satz').classList.remove('da'); await warte(500);
+    if (window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen();
+  }
+  async function wieder(a, token) { tal.sag('ziel', 1.3); tal.sag('zug', .4); $('gruss').hidden = false; $('misst').hidden = true; $('fuss').style.opacity = .55; const s = spiel(a.schluessel, token); s.catch(() => { }); await satz('Willkommen zurück.', 1100); await s; $('satz').classList.remove('da'); if (!a.gemessen && window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen(); }
+  const pech = e => { console.error(e); $('gruss').hidden = true; $('eingang').hidden = false; $('eingang').classList.remove('weg'); $('form').hidden = true; document.querySelector('#eingang .klein').textContent = /WebGL|Start|freigegeben/.test(String(e)) ? 'Dein Browser kann das Spiel gerade nicht zeichnen. Probier es in Safari oder Chrome.' : 'Keine Verbindung. Lade die Seite gleich noch einmal.'; };
+
+  const feld = $('code'), norm = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); feld.addEventListener('input', () => { const v = norm(feld.value); if (feld.value !== v) feld.value = v; $('rein').disabled = v.length < 6; $('hinweis').textContent = ''; if (v.length === 6) holen.p = holen.p || holen(); if (holen.p) holen.p.catch(() => { holen.p = null; }); });
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault(); const c = norm(feld.value); if (c.length < 6) return; $('rein').disabled = true; $('hinweis').textContent = '';
+    try { const a = await ruf('b7_beitreten', { p_code: c, p_geraet: { ua: navigator.userAgent, breite: screen.width, hoehe: screen.height, dpr: devicePixelRatio } });
+      if (a.fehler) { $('hinweis').textContent = { code: 'Der Code stimmt nicht.', voll: 'Dieser Code ist schon vergeben.', warten: 'Gerade ist viel los. Probier es in einer Minute noch einmal.' }[a.fehler] || 'Das hat nicht geklappt.'; $('form').classList.remove('wackeln'); void $('form').offsetWidth; $('form').classList.add('wackeln'); $('rein').disabled = false; return; }
+      lager.set('token', a.token); feld.blur(); await neu(a, a.token).catch(pech);
+    } catch (x) { $('hinweis').textContent = 'Keine Verbindung.'; $('rein').disabled = false; }
+  });
+  $('dsAuf').addEventListener('click', e => { e.preventDefault(); $('ds').hidden = false; $('dsZu').focus(); }); $('dsZu').addEventListener('click', () => { $('ds').hidden = true; });
+  (async () => { const alt = lager.get('token'); if (alt) { try { const a = await ruf('b7_hallo', { p_token: alt }); if (!a.fehler) return await wieder(a, alt).catch(pech); lager.del('token'); } catch (e) { return pech(e); } } $('eingang').hidden = false; const q = new URLSearchParams(location.search).get('code'); if (q) { feld.value = norm(q); feld.dispatchEvent(new Event('input')); } })();
+})();
+</script>
+</body>
+</html>
