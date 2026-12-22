@@ -75,8 +75,8 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   <p class="fuss" id="fuss"><span id="misst">Wir messen, wie flüssig das Spiel auf deinem Gerät läuft.<br></span><a class="t" href="https://talfahrt.dev">talfahrt<i>.</i>dev</a> · <a href="https://talfahrt.dev/impressum/">Impressum</a> · <a href="#datenschutz" id="dsAuf">Datenschutz</a></p>
   <div id="ds" role="dialog" aria-modal="true" aria-labelledby="dsT" hidden><div>
     <h2 id="dsT">Datenschutz</h2>
-    <p>Wenn du deinen Code eingibst, speichern wir den Code, eine zufällige Kennung und technische Angaben zu deinem Gerät. In der Testfahrt und beim Spielen kommen Messwerte dazu: Gerätemodell, Browser, Bildschirm, Grafikchip, Akkustand, Ladezeiten und Bildrate. Damit machen wir das Spiel auf vielen Geräten flüssig (Art. 6 Abs. 1 lit. f DSGVO).</p>
-    <p>Nach Name, E-Mail-Adresse oder Standort fragen wir nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung und deine Einstellungen liegen in deinem Browser.</p>
+    <p>Wenn du deinen Code eingibst, speichern wir den Code, eine zufällige Kennung und technische Angaben zu deinem Gerät. In der Testfahrt und beim Spielen kommen Messwerte dazu: Gerätemodell, Browser, Bildschirm, Grafikchip, Akkustand, Ladezeiten, Bildrate und Fehlermeldungen. Damit machen wir das Spiel auf vielen Geräten flüssig (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Nach Name, E-Mail-Adresse oder Standort fragen wir nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung, deine Einstellungen und die geladene Strecke liegen in deinem Browser.</p>
     <p>Die Daten liegen bei Supabase in Frankfurt. Die Seite selbst liefert GitHub Pages aus, dabei verarbeitet GitHub deine IP-Adresse.</p>
     <p>Auskunft oder löschen: <a href="mailto:hallo@talfahrt.dev">hallo@talfahrt.dev</a>. Du kannst dich auch bei einer Aufsichtsbehörde beschweren.</p>
     <button type="button" id="dsZu">Schließen</button>
@@ -85,9 +85,9 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.6.0-9caf42', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.6.1-6f7f81', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
-  const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
+  const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
   // --- Das Tal bei Nacht: Haenge mit Fenstern, Wupper, Schwebebahn. Laeuft im Worker, damit es beim Laden des Spiels nicht ruckelt ---
   const Tal = function (cv, W, H, dpr) {
@@ -138,6 +138,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
     // Abschnitte der Strecke: einzeln holen und entschluesseln, danach im Zwischenspeicher des Browsers behalten
     let lager = null; try { lager = window.caches ? await caches.open('b7') : null; if (lager) lager.keys().then(L => { for (const q of L) if (!K.w.some(n => q.url.endsWith(n + '.bin'))) lager.delete(q); }).catch(() => { }); } catch (e) { lager = null; }
     const hol = async nr => { const u = 'w/' + K.w[nr] + '.bin'; let r = null; try { r = lager && await lager.match(u); } catch (e) { r = null; } let b = r ? new Uint8Array(await r.arrayBuffer()) : null; if (!b || b.length < 30) { r = await fetch(u); if (!r.ok) throw new Error('Abschnitt ' + r.status); b = new Uint8Array(await r.arrayBuffer()); if (lager) lager.put(u, new Response(b.slice())).catch(() => { }); } return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12))); };
+    let nf = 0; const fehl = (was, e) => { if (nf++ < 6) window.ALPHA && window.ALPHA.messen('fehler', { was, text: String(e && (e.message || e.reason && (e.reason.message || e.reason)) || e).slice(0, 400), ort: e && e.filename ? e.filename.slice(-40) + ':' + e.lineno : null, stapel: e && (e.error && e.error.stack || e.reason && e.reason.stack || '').slice(0, 900), ua: navigator.userAgent }); }; addEventListener('error', e => fehl('fehler', e)); addEventListener('unhandledrejection', e => fehl('versprechen', e)); document.addEventListener('webglcontextlost', e => fehl('grafik verloren', e), true);
     window.ASSETS = A; window.ALPHA = { token, hol, version: VER, messen: (art, d) => ruf('b7_messung', { p_token: token, p_version: VER, p_art: art, p_daten: d }).catch(() => false) }; const st = document.createElement('style'); st.textContent = text(K.css); document.head.appendChild(st); const w = document.createElement('div'); w.id = 'spiel'; w.innerHTML = text(K.html); document.body.insertBefore(w, $('tor')); lauf(.92); await warte(60);
     for (const q of K.js) { const s = document.createElement('script'); s.textContent = text(q); document.body.appendChild(s); await warte(0); }
     for (let i = 0; i < 1200 && !window.READY && !window.FAILED; i++) await warte(50); if (!window.READY) throw new Error(window.FAILED || 'Start'); lauf(1);
