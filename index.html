@@ -85,7 +85,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.9.0-78366d', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.9.1-aa66ee', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
   const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
