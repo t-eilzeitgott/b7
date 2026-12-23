@@ -96,10 +96,32 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
     <button type="button" id="dsZu">Schließen</button>
   </div></div>
 </div>
+<script>// Entpackt deflate ohne Kopf. entpacken(z, n) nimmt den eingebauten Entpacker des Browsers; kennt der das Format nicht (Safari vor 16.4, Chrome vor 103), rechnet Entpacken selbst.
+(function (root) {
+  'use strict';
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13], ORD = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  const baum = L => { const c = new Uint16Array(16), s = new Uint16Array(L.length), f = new Uint16Array(16); for (const l of L) c[l]++; c[0] = 0; for (let j = 1; j < 16; j++) f[j] = f[j - 1] + c[j - 1]; L.forEach((l, j) => { if (l) s[f[l]++] = j; }); return { c, s }; };
+  function Entpacken(z, n) {
+    const o = new Uint8Array(n); let p = 0, b = 0, k = 0, i = 0;
+    const bits = m => { while (k < m) { b |= z[p++] << k; k += 8; } const v = b & ((1 << m) - 1); b >>>= m; k -= m; return v; };
+    const lies = T => { let w = 0, e = 0, x = 0; for (let l = 1; l < 16; l++) { w |= bits(1); const a = T.c[l]; if (w - a < e) return T.s[x + w - e]; x += a; e = e + a << 1; w <<= 1; } throw new Error('Entpacken'); };
+    for (let ende = 0; !ende;) {
+      ende = bits(1); const art = bits(2); if (art === 0) { b = k = 0; const l = z[p] | z[p + 1] << 8; p += 4; o.set(z.subarray(p, p + l), i); p += l; i += l; continue; }
+      let H, D; if (art === 1) { const L = []; for (let j = 0; j < 288; j++) L.push(j < 144 ? 8 : j < 256 ? 9 : j < 280 ? 7 : 8); H = baum(L); D = baum(new Array(30).fill(5)); }
+      else { const hl = bits(5) + 257, hd = bits(5) + 1, hc = bits(4) + 4, C = new Array(19).fill(0), L = []; for (let j = 0; j < hc; j++) C[ORD[j]] = bits(3); const T = baum(C); while (L.length < hl + hd) { const s = lies(T); if (s < 16) { L.push(s); continue; } const v = s === 16 ? L[L.length - 1] : 0; let r = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (r--) L.push(v); } H = baum(L.slice(0, hl)); D = baum(L.slice(hl)); }
+      for (;;) { let s = lies(H); if (s < 256) o[i++] = s; else if (s === 256) break; else { s -= 257; const l = LB[s] + bits(LE[s]), d = lies(D), q = i - DB[d] - bits(DE[d]); for (let j = 0; j < l; j++) o[i++] = o[q + j]; } }
+    }
+    return o;
+  }
+  root.Entpacken = Entpacken;
+  root.entpacken = async (z, n) => { try { if (root.DecompressionStream) return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { /* Format unbekannt */ } return Entpacken(z, n); };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.12.3-fbb908', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.13.0-142a09', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
   const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
@@ -148,7 +170,8 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   }
   async function spiel(schluessel, token) {
     $('lauf').style.opacity = 1; const D = await (holen.p || (holen.p = holen())), roh = Uint8Array.from(atob(schluessel), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', roh, 'AES-GCM', false, ['decrypt']), P = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: D.subarray(4, 16) }, k, D.subarray(16)));
-    const kl = new DataView(P.buffer).getUint32(0, true), K = JSON.parse(new TextDecoder().decode(P.subarray(4, 4 + kl))), teil = q => P.subarray(4 + kl + q[0], 4 + kl + q[0] + q[1]), text = q => new TextDecoder().decode(teil(q)); const A = {}; for (const n in K.daten) A[n] = K.daten[n][2] === 'json' ? JSON.parse(text(K.daten[n])) : URL.createObjectURL(new Blob([teil(K.daten[n])], { type: K.daten[n][2] }));
+    const kl = new DataView(P.buffer).getUint32(0, true), K = JSON.parse(new TextDecoder().decode(P.subarray(4, 4 + kl))), weit = new Map(), teil = q => weit.get(q[0]) || P.subarray(4 + kl + q[0], 4 + kl + q[0] + q[1]), text = q => new TextDecoder().decode(teil(q)); await Promise.all(Object.keys(K.z || {}).map(async o => { const i = 4 + kl + +o; weit.set(+o, await entpacken(P.subarray(i, i + K.z[o][0]), K.z[o][1])); }));
+    const A = {}; for (const n in K.daten) A[n] = K.daten[n][2] === 'json' ? JSON.parse(text(K.daten[n])) : URL.createObjectURL(new Blob([teil(K.daten[n])], { type: K.daten[n][2] }));
     // Abschnitte der Strecke: einzeln holen und entschluesseln, danach im Zwischenspeicher des Browsers behalten
     let lager = null; try { lager = window.caches ? await caches.open('b7') : null; if (lager) lager.keys().then(L => { for (const q of L) if (!K.w.some(n => q.url.endsWith(n + '.bin'))) lager.delete(q); }).catch(() => { }); } catch (e) { lager = null; }
     const hol = async nr => { const u = 'w/' + K.w[nr] + '.bin'; let r = null; try { r = lager && await lager.match(u); } catch (e) { r = null; } let b = r ? new Uint8Array(await r.arrayBuffer()) : null; if (!b || b.length < 30) { r = await fetch(u); if (!r.ok) throw new Error('Abschnitt ' + r.status); b = new Uint8Array(await r.arrayBuffer()); if (lager) lager.put(u, new Response(b.slice())).catch(() => { }); } return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12))); };
@@ -167,7 +190,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
     if (window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen();
   }
   const neuDa = () => { try { const v = VER.split('.').slice(0, 2).join('.'), a = localStorage.getItem('b7.v'); localStorage.setItem('b7.v', v); return a !== v; } catch (e) { return false; } };
-  async function wieder(a, token) { tal.sag('ziel', 1.3); tal.sag('zug', .4); $('gruss').hidden = false; $('misst').hidden = true; $('fuss').style.opacity = .55; const s = spiel(a.schluessel, token); s.catch(() => { }); await satz('Willkommen zurück.', 1100); if (neuDa()) await satz('Neu: „Auto“ bleibt jetzt durchgehend scharf, keine Ruckler mehr beim Nachladen der Stadt.', 2300); await s; $('satz').classList.remove('da'); if (!a.gemessen && window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen(); }
+  async function wieder(a, token) { tal.sag('ziel', 1.3); tal.sag('zug', .4); $('gruss').hidden = false; $('misst').hidden = true; $('fuss').style.opacity = .55; const s = spiel(a.schluessel, token); s.catch(() => { }); await satz('Willkommen zurück.', 1100); if (neuDa()) await satz('Neu: dein erstes Auto. Ein kleiner Franzose von 1993, innen und außen. Mit der Kamera-Taste siehst du ihn von hinten.', 2300); await s; $('satz').classList.remove('da'); if (!a.gemessen && window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen(); }
   const pech = e => { console.error(e); $('gruss').hidden = true; $('eingang').hidden = false; $('eingang').classList.remove('weg'); $('form').hidden = true; $('lead').textContent = /WebGL|Start|freigegeben/.test(String(e)) ? 'Dein Browser kann das Spiel gerade nicht zeichnen. Probier es in Safari oder Chrome.' : 'Keine Verbindung. Lade die Seite gleich noch einmal.'; };
 
   const feld = $('code'), norm = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); feld.addEventListener('input', () => { const v = norm(feld.value); if (feld.value !== v) feld.value = v; $('rein').disabled = v.length < 6; $('hinweis').textContent = ''; if (v.length === 6) holen.p = holen.p || holen(); if (holen.p) holen.p.catch(() => { holen.p = null; }); });
