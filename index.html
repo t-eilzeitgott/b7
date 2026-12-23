@@ -36,6 +36,12 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 #tor button:disabled{opacity:.35}
 #tor button:focus-visible,#tor a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #hinweis{min-height:22px;margin-top:14px;font-size:14px;color:#ffb39a}
+#tor .leise{width:min(320px,100%);margin-top:6px;height:46px;background:transparent;border:1.5px solid rgba(255,255,255,.22);color:#e3e8ef;font-size:15px;font-weight:600}
+#tor form .leise{width:100%;border-color:transparent;color:#9aa6b8;margin-top:2px}
+#tor #wlK{font:600 19px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-indent:0;text-transform:none}
+#tor #wlK::placeholder{color:rgba(255,255,255,.34)}
+#wlH{min-height:22px;margin-top:14px;font-size:14px;color:#ffb39a}
+#tor [hidden]{display:none}
 .wackeln{animation:w .4s}
 @keyframes w{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .fuss{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);text-align:center;font-size:12px;color:#7d8899;transition:opacity .6s}
@@ -63,11 +69,18 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   <div class="lage" id="eingang" hidden>
     <svg class="zeichen" viewBox="0 0 64 58" aria-label="B7"><g transform="translate(0 -5)"><path d="M2.2 54.4L14.4 12.4H49.6L61.8 54.4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.4 12V23M39.6 12V23" fill="none" stroke="#fff" stroke-width="4.2"/><rect x="15.2" y="21.6" width="33.6" height="26.6" rx="6.3" fill="#fc0"/><path d="M20.8 28.2H24.29A3.35 3.35 0 0 1 24.29 34.9H20.8M24.29 34.9H24.82A3.35 3.35 0 0 1 24.82 41.6H20.8V28.2M35.09 28.2H43.39L37.83 41.6" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <h1>Closed Alpha</h1>
-    <p class="klein">Dein Code bringt dich rein.</p>
+    <p class="klein" id="lead">Dein Code bringt dich rein.</p>
     <form id="form" autocomplete="off" novalidate>
       <input id="code" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="7" placeholder="······" aria-label="Zugangscode">
       <button id="rein" disabled>Reinfahren</button>
       <p id="hinweis" role="status"></p>
+    </form>
+    <button type="button" class="leise" id="wlAuf">Noch kein Code? Auf die Warteliste</button>
+    <form id="wl" autocomplete="off" novalidate hidden>
+      <input id="wlK" name="kontakt" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Instagram oder E-Mail" aria-label="Dein Instagram-Name oder deine E-Mail-Adresse">
+      <button id="wlRein" disabled>Eintragen</button>
+      <p id="wlH" role="status"></p>
+      <button type="button" class="leise" id="wlZu">Ich habe einen Code</button>
     </form>
   </div>
   <div class="lage" id="gruss" hidden><h1 id="satz" aria-live="polite"></h1></div>
@@ -76,7 +89,8 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   <div id="ds" role="dialog" aria-modal="true" aria-labelledby="dsT" hidden><div>
     <h2 id="dsT">Datenschutz</h2>
     <p>Wenn du deinen Code eingibst, speichern wir den Code, eine zufällige Kennung und technische Angaben zu deinem Gerät. In der Testfahrt und beim Spielen kommen Messwerte dazu: Gerätemodell, Browser, Bildschirm, Grafikchip, Akkustand, Ladezeiten, Bildrate und Fehlermeldungen. Damit machen wir das Spiel auf vielen Geräten flüssig (Art. 6 Abs. 1 lit. f DSGVO).</p>
-    <p>Nach Name, E-Mail-Adresse oder Standort fragen wir nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung, deine Einstellungen und die geladene Strecke liegen in deinem Browser.</p>
+    <p>Wenn du dich auf die Warteliste setzt, speichern wir deinen Instagram-Namen oder deine E-Mail-Adresse. Damit schicken wir dir deinen Code, für nichts anderes (Art. 6 Abs. 1 lit. a DSGVO). Wir löschen den Eintrag, sobald du dabei bist oder wenn du uns schreibst.</p>
+    <p>Beim Spielen fragen wir nicht nach Name, E-Mail-Adresse oder Standort. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung, deine Einstellungen und die geladene Strecke liegen in deinem Browser.</p>
     <p>Die Daten liegen bei Supabase in Frankfurt. Die Seite selbst liefert GitHub Pages aus, dabei verarbeitet GitHub deine IP-Adresse.</p>
     <p>Auskunft oder löschen: <a href="mailto:hallo@talfahrt.dev">hallo@talfahrt.dev</a>. Du kannst dich auch bei einer Aufsichtsbehörde beschweren.</p>
     <button type="button" id="dsZu">Schließen</button>
@@ -85,7 +99,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.12.2-c506c4', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.12.3-fbb908', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
   const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
@@ -154,7 +168,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   }
   const neuDa = () => { try { const v = VER.split('.').slice(0, 2).join('.'), a = localStorage.getItem('b7.v'); localStorage.setItem('b7.v', v); return a !== v; } catch (e) { return false; } };
   async function wieder(a, token) { tal.sag('ziel', 1.3); tal.sag('zug', .4); $('gruss').hidden = false; $('misst').hidden = true; $('fuss').style.opacity = .55; const s = spiel(a.schluessel, token); s.catch(() => { }); await satz('Willkommen zurück.', 1100); if (neuDa()) await satz('Neu: „Auto“ bleibt jetzt durchgehend scharf, keine Ruckler mehr beim Nachladen der Stadt.', 2300); await s; $('satz').classList.remove('da'); if (!a.gemessen && window.Messung) { const m = window.Messung.fahrt(); await warte(350); oeffnen(); await m; } else oeffnen(); }
-  const pech = e => { console.error(e); $('gruss').hidden = true; $('eingang').hidden = false; $('eingang').classList.remove('weg'); $('form').hidden = true; document.querySelector('#eingang .klein').textContent = /WebGL|Start|freigegeben/.test(String(e)) ? 'Dein Browser kann das Spiel gerade nicht zeichnen. Probier es in Safari oder Chrome.' : 'Keine Verbindung. Lade die Seite gleich noch einmal.'; };
+  const pech = e => { console.error(e); $('gruss').hidden = true; $('eingang').hidden = false; $('eingang').classList.remove('weg'); $('form').hidden = true; $('lead').textContent = /WebGL|Start|freigegeben/.test(String(e)) ? 'Dein Browser kann das Spiel gerade nicht zeichnen. Probier es in Safari oder Chrome.' : 'Keine Verbindung. Lade die Seite gleich noch einmal.'; };
 
   const feld = $('code'), norm = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); feld.addEventListener('input', () => { const v = norm(feld.value); if (feld.value !== v) feld.value = v; $('rein').disabled = v.length < 6; $('hinweis').textContent = ''; if (v.length === 6) holen.p = holen.p || holen(); if (holen.p) holen.p.catch(() => { holen.p = null; }); });
   $('form').addEventListener('submit', async e => {
@@ -164,6 +178,12 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
       lager.set('token', a.token); feld.blur(); await neu(a, a.token).catch(pech);
     } catch (x) { $('hinweis').textContent = 'Keine Verbindung.'; $('rein').disabled = false; }
   });
+  // Warteliste: ein Feld, Instagram-Name oder E-Mail-Adresse
+  const wk = $('wlK'), warteText = 'Sobald ein Platz frei ist, bekommst du deinen Code.', kontakt = v => v.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '').replace(/^@/, ''), gut = v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) || /^[a-z0-9._]{2,30}$/i.test(v);
+  const zeigWl = an => { $('form').hidden = $('wlAuf').hidden = an; $('wl').hidden = !an; $('lead').textContent = an ? warteText : 'Dein Code bringt dich rein.'; (an ? wk : feld).focus(); }, drauf = () => { $('wlAuf').hidden = $('wl').hidden = true; $('form').hidden = false; $('lead').textContent = 'Du stehst auf der Warteliste. ' + warteText; };
+  $('wlAuf').addEventListener('click', () => zeigWl(true)); $('wlZu').addEventListener('click', () => zeigWl(false)); wk.addEventListener('input', () => { $('wlRein').disabled = !gut(kontakt(wk.value)); $('wlH').textContent = ''; });
+  $('wl').addEventListener('submit', async e => { e.preventDefault(); const v = kontakt(wk.value); if (!gut(v)) return; $('wlRein').disabled = true; try { const a = await ruf('b7_warteliste', { p_kontakt: v }); if (a.fehler) { $('wlH').textContent = a.fehler === 'warten' ? 'Gerade ist viel los. Probier es in einer Minute noch einmal.' : 'Das sieht nicht nach Instagram oder E-Mail aus.'; $('wlRein').disabled = false; return; } lager.set('warte', '1'); wk.blur(); drauf(); } catch (x) { $('wlH').textContent = 'Keine Verbindung.'; $('wlRein').disabled = false; } });
+  if (lager.get('warte')) drauf();
   $('dsAuf').addEventListener('click', e => { e.preventDefault(); $('ds').hidden = false; $('dsZu').focus(); }); $('dsZu').addEventListener('click', () => { $('ds').hidden = true; });
   (async () => { const alt = lager.get('token'); if (alt) { try { const a = await ruf('b7_hallo', { p_token: alt }); if (!a.fehler) return await wieder(a, alt).catch(pech); lager.del('token'); } catch (e) { return pech(e); } } $('eingang').hidden = false; const q = new URLSearchParams(location.search).get('code'); if (q) { feld.value = norm(q); feld.dispatchEvent(new Event('input')); } })();
 })();
