@@ -121,7 +121,7 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.28.2-3438d6', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.28.3-ff2659', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
   const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
@@ -213,7 +213,9 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
   $('wl').addEventListener('submit', async e => { e.preventDefault(); const v = kontakt(wk.value); if (!gut(v)) return; $('wlRein').disabled = true; try { const a = await ruf('b7_warteliste', { p_kontakt: v }); if (a.fehler) { $('wlH').textContent = a.fehler === 'warten' ? 'Gerade ist viel los. Probier es in einer Minute noch einmal.' : 'Das sieht nicht nach Instagram oder E-Mail aus.'; $('wlRein').disabled = false; return; } lager.set('warte', '1'); wk.blur(); drauf(); } catch (x) { $('wlH').textContent = 'Keine Verbindung.'; $('wlRein').disabled = false; } });
   if (lager.get('warte')) drauf();
   $('dsAuf').addEventListener('click', e => { e.preventDefault(); $('ds').hidden = false; $('dsZu').focus(); }); $('dsZu').addEventListener('click', () => { $('ds').hidden = true; });
-  (async () => { const alt = lager.get('token'); if (alt) { try { const a = await ruf('b7_hallo', { p_token: alt }); if (!a.fehler) return await wieder(a, alt).catch(pech); lager.del('token'); } catch (e) { return pech(e); } } $('eingang').hidden = false; const q = new URLSearchParams(location.search).get('code'); if (q) { feld.value = norm(q); feld.dispatchEvent(new Event('input')); } })();
+  // Die Seite selbst darf bis zu zehn Minuten im Zwischenspeicher des Browsers liegen. Gibt es schon eine neuere Fassung, gleich dorthin (je Fassung nur einmal)
+  const frisch = async () => { try { const r = await fetch('stand.txt?' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : ''; if (!/^\d[\w.-]{4,40}$/.test(v) || v === VER || sessionStorage.getItem('b7.neu') === v) return false; sessionStorage.setItem('b7.neu', v); const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href); return true; } catch (e) { return false; } };
+  (async () => { if (await Promise.race([frisch(), warte(1500)])) return new Promise(() => { }); const alt = lager.get('token'); if (alt) { try { const a = await ruf('b7_hallo', { p_token: alt }); if (!a.fehler) return await wieder(a, alt).catch(pech); lager.del('token'); } catch (e) { return pech(e); } } $('eingang').hidden = false; const q = new URLSearchParams(location.search).get('code'); if (q) { feld.value = norm(q); feld.dispatchEvent(new Event('input')); } })();
 })();
 </script>
 </body>
