@@ -109,6 +109,10 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 @keyframes sNein{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .sBoden{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(6,5,12,.16) 50%,rgba(6,5,12,.66));pointer-events:none;transition:opacity .5s}#start[data-art=code] .sBoden,#start[data-art=warte] .sBoden,#start[data-art=satz] .sBoden{height:54%;background:linear-gradient(transparent,rgba(6,5,12,.70) 46%,rgba(6,5,12,.95))}#start[data-art=warte] .sBoden{height:78%}
 .sNacht{position:absolute;inset:0;background:#030306;opacity:0;pointer-events:none}
+.sTor{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;background:#07080a;color:#f3f4f6;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility 0s .5s}#start[data-art=haus] .sTor{opacity:1;visibility:visible;transition:opacity .5s}
+.sTor svg{position:absolute;left:50%;top:46%;width:54px;height:38px;transform:translate(-50%,-50%);fill:none;stroke:#e8402f;stroke-width:4.6;stroke-linejoin:miter}.sTor path{animation:sTor 1.1s ease-in-out infinite}.sTor path+path{animation-delay:.18s}@keyframes sTor{0%,100%{opacity:.18}45%{opacity:1}}
+.sTor b{position:absolute;top:calc(46% + 46px);font:700 25px/1 var(--sf);letter-spacing:.045em;text-transform:uppercase}.sTor u{position:absolute;top:calc(46% + 88px);width:150px;height:3px;background:rgba(255,255,255,.16)}.sTor i{display:block;height:100%;background:#ff4a1c;transform-origin:0 50%;transform:scaleX(0);transition:transform .35s}
+.sTor.steht svg,.sTor.steht u{display:none}#start.auf{opacity:0;pointer-events:none;transition:opacity .45s}
 #sFeld{position:absolute;left:50%;top:24%;width:200px;height:44px;margin-left:-100px;opacity:0;font-size:16px!important;pointer-events:none;-webkit-user-select:text;user-select:text}
 #sSchild{position:absolute;border-radius:6px}
 .sUnten{position:absolute;left:calc(24px + var(--l));right:calc(24px + var(--r));bottom:calc(var(--b) + 52px);max-width:460px;margin:0 auto!important;transition:opacity .35s,transform .5s cubic-bezier(.3,.7,.2,1)}
@@ -140,9 +144,9 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 @media (min-aspect-ratio:13/10) and (max-height:480px){.sLos,.sHaus{height:52px;font-size:21px!important}.sUnten{bottom:calc(var(--b) + 40px)}.sFuss{bottom:calc(var(--b) + 6px)}.sSatz{font-size:26px;margin-bottom:10px!important}.sLeise{height:38px}}
 @media (max-width:360px){.sLos{font-size:22px!important}.sHaus{font-size:18px!important}.sHaus svg{width:20px;height:20px}}
 @media (max-aspect-ratio:31/50) and (max-height:620px){.sSatz{margin-bottom:10px!important}.sSatz small{font-size:14px}.sLos,.sHaus{height:54px}.sLeise{height:38px}}
-@media (prefers-reduced-motion:reduce){.sTief,.sStrich{animation:none!important}.sWelt{transition:none}.nah .sStrich{opacity:.8}}`;
+@media (prefers-reduced-motion:reduce){.sTor path{animation:none}.sTief,.sStrich{animation:none!important}.sWelt{transition:none}.nah .sStrich{opacity:.8}}`;
   const HTML = `<div class="sWelt"><div class="sTief"><img class="sBild" alt=""><video class="sFilm" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video><img class="sGruen" alt=""><div class="sWagen"><img alt=""><div class="sTafel"><canvas width="1040" height="220"></canvas><i class="sStrich"></i></div></div></div></div>
-<div class="sBoden"></div><div class="sNacht"></div><button id="sSchild" type="button"></button>
+<div class="sBoden"></div><div class="sTor" role="status"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M6 4l10 10L6 24"/><path d="M21 4l10 10-10 10"/></svg><b></b><u><i></i></u></div><div class="sNacht"></div><button id="sSchild" type="button"></button>
 <form autocomplete="off" novalidate><input id="sFeld" name="eingabe" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" tabindex="-1">
 <div class="sUnten"><h1 class="sSatz" hidden></h1><p class="sHinweis" role="status"></p><input id="sKontakt" name="kontakt" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Instagram oder E-Mail" aria-label="Dein Instagram-Name oder deine E-Mail-Adresse" enterkeyhint="send" hidden><div class="sKnoepfe"><button class="sLos" type="submit"><span></span><i></i></button><button class="sHaus" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9.500l6-4v4l6-4v4l6-4V20zM8 20v-5.500h8V20"/></svg>Autohaus</button></div><button class="sLeise" type="button" hidden></button></div></form><p class="sFuss"></p>`;
 
@@ -151,7 +155,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     constructor(o = {}) {
       this.o = o; this.ort = o.ort || 'assets/start/'; this.an = false; this.art = ''; this.wert = ''; this.nah = false; this.los = false; this.v = 0; this.fertig = false; this.wunsch = null; this.bei = {}; this.sp = { los: 'Losfahren', haus: true };
       if (!Start.css) { const s = Start.css = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
-      const e = this.e = document.createElement('div'); e.id = 'start'; e.hidden = true; e.innerHTML = HTML; document.body.appendChild(e); const q = s => e.querySelector(s); this.x = { welt: q('.sWelt'), bild: q('.sBild'), film: q('.sFilm'), gruen: q('.sGruen'), wagen: q('.sWagen'), auto: q('.sWagen img'), tafel: q('.sTafel'), cv: q('canvas'), strich: q('.sStrich'), schild: q('#sSchild'), form: q('form'), feld: q('#sFeld'), satz: q('.sSatz'), hinweis: q('.sHinweis'), kontakt: q('#sKontakt'), los: q('.sLos'), haus: q('.sHaus'), leise: q('.sLeise'), fuss: q('.sFuss') }; this.x.fuss.innerHTML = o.fuss || ''; this.x.film.muted = this.x.film.defaultMuted = true;
+      const e = this.e = document.createElement('div'); e.id = 'start'; e.hidden = true; e.innerHTML = HTML; document.body.appendChild(e); const q = s => e.querySelector(s); this.x = { welt: q('.sWelt'), bild: q('.sBild'), film: q('.sFilm'), gruen: q('.sGruen'), wagen: q('.sWagen'), auto: q('.sWagen img'), tafel: q('.sTafel'), cv: q('canvas'), strich: q('.sStrich'), tor: q('.sTor'), schild: q('#sSchild'), form: q('form'), feld: q('#sFeld'), satz: q('.sSatz'), hinweis: q('.sHinweis'), kontakt: q('#sKontakt'), los: q('.sLos'), haus: q('.sHaus'), leise: q('.sLeise'), fuss: q('.sFuss') }; this.x.fuss.innerHTML = o.fuss || ''; this.x.film.muted = this.x.film.defaultMuted = true;
       this.id = this._gemerkt(); const X = this.x;
       X.feld.addEventListener('input', () => this._tippt()); X.feld.addEventListener('focus', () => this._heran(true)); X.feld.addEventListener('blur', () => this._heran(false));
       X.schild.addEventListener('click', () => { if (this.art === 'code' || this.art === 'name' || this.art === 'bereit') this.schreiben(); });
@@ -171,8 +175,8 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     zeigen() {
       const X = this.x; this._halt(); this.los = false; this.wunsch = null; this.e.classList.remove('los', 'frei', 'dunkel'); X.welt.classList.remove('weich'); this.e.hidden = false; this.an = true; this._quer = null; this._auto(); this._lage(false); X.los.classList.remove('wartet'); if (this.art) this._knoepfe();
     }
-    weg() { if (!this.an) return; const X = this.x; this.an = false; this.nah = false; X.feld.blur(); this.e.hidden = true; this._halt(); this.e.classList.remove('nah', 'los', 'frei', 'dunkel'); X.film.pause(); X.film.classList.remove('da'); X.film.removeAttribute('src'); X.film.load(); this._quer = null; }
-    _spielen() { const f = this.x.film; if (RUHIG || !f.getAttribute('src')) return; const p = f.play(); if (p) p.catch(() => { /* Stromsparmodus: das Standbild bleibt stehen */ }); }
+    weg() { if (!this.an) return; const X = this.x; this.an = false; this.nah = false; X.feld.blur(); this.e.hidden = true; this._halt(); this.e.classList.remove('nah', 'los', 'frei', 'dunkel', 'auf'); X.film.pause(); X.film.classList.remove('da'); X.film.removeAttribute('src'); X.film.load(); this._quer = null; }
+    _spielen() { const f = this.x.film; if (RUHIG || this.art === 'haus' || !f.getAttribute('src')) return; const p = f.play(); if (p) p.catch(() => { /* Stromsparmodus: das Standbild bleibt stehen */ }); }
 
     // --- Lage der Kamera ---
     _lage(weich) {
@@ -198,16 +202,17 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     setze(v) { this.wert = this.x.feld.value = v; this._malen(); this._knoepfe(); if (this.bei.tippt) this.bei.tippt(v); }
     hinweis(t, nein) { this.x.hinweis.textContent = t; if (nein) { const q = this.x.tafel; q.classList.remove('nein'); void q.offsetWidth; q.classList.add('nein'); } }
 
-    // --- Zustaende: 'code', 'warte' (Warteliste), 'name', 'bereit', 'satz' (nur Text). bei: was die Tasten tun ---
+    // --- Zustaende: 'code', 'warte' (Warteliste), 'haus' (noch kein Auto: Das Autohaus oeffnet, kein Wagen im Bild; mit bei.nochmal als Taste), 'name', 'bereit', 'satz' (nur Text). bei: was die Tasten tun ---
     zustand(art, bei = {}) {
-      const X = this.x; this.art = art; this.e.dataset.art = art; this.bei = bei; this.hinweis(''); this.wert = art === 'name' ? S.name : ''; X.feld.value = this.wert; X.feld.enterKeyHint = art === 'code' ? 'go' : 'done'; X.kontakt.hidden = art !== 'warte'; X.satz.hidden = !bei.satz; if (bei.satz) X.satz.innerHTML = bei.satz; X.leise.hidden = !bei.leise; if (bei.leise) X.leise.textContent = bei.leiseText; X.schild.hidden = art === 'warte' || art === 'satz'; X.los.hidden = art === 'satz'; this._malen(); this._knoepfe(); if (this.an) this._lage(true);
+      const X = this.x; this.art = art; this.e.dataset.art = art; this.bei = bei; this.hinweis(''); this.wert = art === 'name' ? S.name : ''; X.feld.value = this.wert; X.feld.enterKeyHint = art === 'code' ? 'go' : 'done'; X.kontakt.hidden = art !== 'warte'; X.satz.hidden = !bei.satz; if (bei.satz) X.satz.innerHTML = bei.satz; X.leise.hidden = !bei.leise; if (bei.leise) X.leise.textContent = bei.leiseText; X.schild.hidden = art === 'warte' || art === 'satz' || art === 'haus'; X.los.hidden = art === 'satz' || art === 'haus' && !bei.nochmal; if (art === 'haus') { X.film.pause(); X.feld.blur(); X.tor.classList.toggle('steht', !!bei.nochmal); X.tor.querySelector('b').textContent = bei.nochmal ? 'Du brauchst ein Auto' : 'Das Autohaus öffnet'; } else if (this.an) this._spielen(); this._malen(); this._knoepfe(); if (this.an) this._lage(true);
     }
     _knoepfe() {
-      const X = this.x, a = this.art, b = this.bei, t = a === 'code' ? (this.nah || this.wert ? 'Reinfahren' : 'Code eingeben') : a === 'warte' ? 'Eintragen' : a === 'name' ? (this.nah || this.wert ? 'Fertig' : 'Name eingeben') : this.nah ? 'Fertig' : this.wunsch ? 'Gleich geht’s los' : this.sp.los;
+      const X = this.x, a = this.art, b = this.bei, t = a === 'code' ? (this.nah || this.wert ? 'Reinfahren' : 'Code eingeben') : a === 'warte' ? 'Eintragen' : a === 'haus' ? 'Zum Autohaus' : a === 'name' ? (this.nah || this.wert ? 'Fertig' : 'Name eingeben') : this.nah ? 'Fertig' : this.wunsch ? 'Gleich geht’s los' : this.sp.los;
       X.los.firstElementChild.textContent = t; X.los.disabled = a === 'code' ? this.laeuft || this.nah && this.wert.length < 6 : a === 'warte' ? !b.gut(X.kontakt.value) : false; X.haus.hidden = a !== 'bereit' || !this.sp.haus; X.los.lastElementChild.style.opacity = a === 'bereit' && !this.fertig && !this.nah ? 1 : 0;
     }
     async _weiter() {
       const a = this.art, X = this.x; if (a === 'code') { if (this.wert.length < 6) { this.schreiben(); return; } if (this.laeuft) return; this.laeuft = true; this._knoepfe(); try { await this.bei.code(this.wert); } finally { this.laeuft = false; this._knoepfe(); } return; }
+      if (a === 'haus') { if (this.bei.nochmal) this.bei.nochmal(); return; }
       if (a === 'warte') { X.los.disabled = true; await this.bei.kontakt(X.kontakt.value); this._knoepfe(); return; }
       if (a === 'name') { if (!this.nah && !this.wert) { this.schreiben(); return; } S.merke(this.wert.trim()); X.feld.blur(); this.bei.fertig && this.bei.fertig(); return; }
       if (this.nah) { S.merke(this.wert.trim()); this.wert = ''; X.feld.blur(); return; }
@@ -217,7 +222,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     _los(was) { if (this.los) return; if (!this.fertig) { this.wunsch = was; if (this.sp.ton) this.sp.ton(); this.x.los.classList.add('wartet'); this.x.haus.style.opacity = .4; this._knoepfe(); return; } if (this.sp.start) this.sp.start(was); }
     // Das Spiel meldet sich: Beschriftung, was die Tasten tun, Quellenangaben
     spiel(sp) { Object.assign(this.sp, sp); if (sp.quellen && !this.x.fuss.querySelector('.sQ')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sQ'; b.textContent = 'Quellen'; b.onclick = () => this.blatt('Quellen', this.sp.quellen); if (this.x.fuss.childNodes.length) this.x.fuss.append(' · '); this.x.fuss.append(b); } if (this.art === 'bereit') this._knoepfe(); }
-    fortschritt(v) { this.v = Math.max(this.v, v); this.x.los.lastElementChild.style.transform = `scaleX(${this.v})`; }
+    fortschritt(v) { this.v = Math.max(this.v, v); this.x.los.lastElementChild.style.transform = `scaleX(${this.v})`; this.x.tor.querySelector('i').style.transform = `scaleX(${this.v * .85})`; }
     bereit() { this.fertig = true; this.fortschritt(1); this.x.los.classList.remove('wartet'); this.x.haus.style.opacity = ''; this._knoepfe(); const w = this.wunsch; if (w && this.art === 'bereit' && !this.nah) { this.wunsch = null; this._los(w); } }
     // Losfahren: Die Tasten gehen weg, frei macht die Ampel gruen. Der Film laeuft weiter, bis das Spiel dahinter bereitsteht
     hinein(frei) { if (this.los) return; this.los = true; this.e.classList.add('los'); this.e.classList.toggle('frei', !!frei); }
@@ -237,6 +242,8 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     blende() { this.flieg = [this.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'both' })]; }
     zeit() { return this.flieg ? (this.flieg[0].currentTime || 0) / 1000 : 0; }
     _halt() { if (!this.flieg) return; for (const a of this.flieg) a.cancel(); this.flieg = null; const X = this.x; X.wagen.style.transform = X.wagen.style.transformOrigin = X.welt.firstElementChild.style.animation = ''; }
+    // Die Halle steht dahinter bereit: das Tor geht auf
+    async oeffnen() { this.e.classList.add('auf'); await new Promise(r => setTimeout(r, 470)); if (this.e.classList.contains('auf')) this.weg(); }
     async abblenden() { if (this.los) return; this.los = true; this.e.classList.add('los', 'dunkel'); await new Promise(r => setTimeout(r, 1150)); }
     blatt(titel, html) { const b = document.createElement('div'); b.className = 'sBlatt'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.innerHTML = `<div><h2>${titel}</h2>${html}<button class="sLos" type="button">Schließen</button></div>`; b.querySelector('.sLos').addEventListener('click', () => b.remove()); this.e.appendChild(b); b.querySelector('.sLos').focus({ preventScroll: true }); }
     ende() { this.weg(); this.e.remove(); }
@@ -247,7 +254,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.46.0-8f80b7', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.46.1-0bc310', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
@@ -284,12 +291,13 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
   const pech = e => { console.error(e); START.zustand('satz', { satz: /WebGL|Start|freigegeben/.test(String(e)) ? 'Das ging schief<small>Dein Browser kann das Spiel gerade nicht zeichnen. Probier es in Safari oder Chrome.</small>' : 'Keine Verbindung<small>Lade die Seite gleich noch einmal.</small>' }); };
   const fahrbereit = () => START.zustand('bereit');
 
-  // Erster Besuch: erst der Code auf dem Schild, dann der Name. Waehrend man schreibt, laedt das Spiel
+  // Erster Besuch: erst der Code auf dem Schild, dann ins Autohaus. Der Name kommt nach dem Kauf auf das Schild des eigenen Wagens (startBild in js/main.js)
+  const ohneAuto = () => { try { return !JSON.parse(localStorage.getItem('nf.kasse')).autos.length; } catch (e) { return false; } };      // letzter Stand; das Spiel weiss es gleich genauer
   const norm = v => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), vorab = v => { if (v.length === 6) { holen.p = holen.p || holen(); holen.p.catch(() => { holen.p = null; }); } }, warteText = 'Sobald ein Platz frei ist, bekommst du deinen Code.';
   async function einlass(c) {
     try { const a = await ruf('b7_beitreten', { p_code: c, p_geraet: { ua: navigator.userAgent, breite: screen.width, hoehe: screen.height, dpr: devicePixelRatio } });
       if (a.fehler) { START.hinweis({ code: 'Der Code stimmt nicht.', voll: 'Dieser Code ist schon vergeben.', warten: 'Gerade ist viel los. Probier es in einer Minute noch einmal.' }[a.fehler] || 'Das hat nicht geklappt.', true); return; }
-      lager.set('token', a.token); if (a.fuer && !Schild.name) Schild.name = Schild.sauber(a.fuer).trim(); spiel(a.schluessel, a.token, a.fuer, false).catch(pech); START.zustand('name', { fertig: fahrbereit });
+      lager.set('token', a.token); if (a.fuer && !Schild.name) Schild.name = Schild.sauber(a.fuer).trim(); spiel(a.schluessel, a.token, a.fuer, false).catch(pech); START.zustand('haus');
     } catch (x) { START.hinweis('Keine Verbindung.', true); }
   }
   // Warteliste: ein Feld, Instagram-Name oder E-Mail-Adresse
@@ -299,7 +307,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     try { const a = await ruf('b7_warteliste', { p_kontakt: kontakt(v) }); if (a.fehler) { START.hinweis(a.fehler === 'warten' ? 'Gerade ist viel los. Probier es in einer Minute noch einmal.' : 'Das sieht nicht nach Instagram oder E-Mail aus.'); return; } lager.set('warte', '1'); zeigCode(); } catch (x) { START.hinweis('Keine Verbindung.'); } } }); START.x.kontakt.focus({ preventScroll: true }); };
   // Die Seite selbst darf bis zu zehn Minuten im Zwischenspeicher des Browsers liegen. Gibt es schon eine neuere Fassung, gleich dorthin (je Fassung nur einmal)
   const frisch = async () => { try { const r = await fetch('stand.txt?' + Date.now(), { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : ''; if (!/^\d[\w.-]{4,40}$/.test(v) || v === VER || sessionStorage.getItem('b7.neu') === v) return false; sessionStorage.setItem('b7.neu', v); const u = new URL(location.href); u.searchParams.set('v', v); location.replace(u.href); return true; } catch (e) { return false; } };
-  START.zeigen(); const alt = lager.get('token'), q = new URLSearchParams(location.search).get('code'); if (alt) fahrbereit(); else { zeigCode(); if (q) START.setze(norm(q)); }
+  START.zeigen(); const alt = lager.get('token'), q = new URLSearchParams(location.search).get('code'); if (alt) { if (ohneAuto()) START.zustand('haus'); else fahrbereit(); } else { zeigCode(); if (q) START.setze(norm(q)); }
   (async () => { if (await Promise.race([frisch(), warte(1500)])) return; if (!alt) return; let a; try { a = await ruf('b7_hallo', { p_token: alt }); } catch (e) { pech(e); return; } if (a.fehler) { lager.del('token'); zeigCode(); return; } if (a.fuer && !Schild.name) { Schild.name = Schild.sauber(a.fuer).trim(); START._malen(); } spiel(a.schluessel, alt, a.fuer, a.gemessen).catch(pech); })();
 })();
 </script>
