@@ -27,7 +27,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 <body>
 <template id="ds"><p>Wenn du deinen Code eingibst, speichern wir den Code, eine zufällige Kennung und technische Angaben zu deinem Gerät. In der Testfahrt und beim Spielen kommen Messwerte dazu: Gerätemodell, Browser, Bildschirm, Grafikchip, Akkustand, Ladezeiten, Bildrate und Fehlermeldungen. Damit machen wir das Spiel auf vielen Geräten flüssig (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <p>Wenn du dich auf die Warteliste setzt, speichern wir deinen Instagram-Namen oder deine E-Mail-Adresse. Damit schicken wir dir deinen Code, für nichts anderes (Art. 6 Abs. 1 lit. a DSGVO). Wir löschen den Eintrag, sobald du dabei bist oder wenn du uns schreibst.</p>
-<p>Der Name auf deinem Kennzeichen bleibt in deinem Browser, wir bekommen ihn nicht. Nach E-Mail-Adresse oder Standort fragen wir beim Spielen nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung, deine Einstellungen und die geladene Strecke liegen in deinem Browser.</p>
+<p>Der Name auf deinem Kennzeichen bleibt in deinem Browser, wir bekommen ihn nicht. Nach E-Mail-Adresse oder Standort fragen wir beim Spielen nicht. Es gibt keine Cookies, keine Werbung und keine Analysedienste. Deine Kennung, deine Einstellungen und die geladene Karte liegen in deinem Browser.</p>
 <p>Die Daten liegen bei Supabase in Frankfurt. Die Seite selbst liefert GitHub Pages aus, dabei verarbeitet GitHub deine IP-Adresse.</p>
 <p>Auskunft oder löschen: <a href="mailto:hallo@talfahrt.dev">hallo@talfahrt.dev</a>. Du kannst dich auch bei einer Aufsichtsbehörde beschweren.</p></template>
 <script>// Entpackt deflate ohne Kopf. entpacken(z, n) nimmt den eingebauten Entpacker des Browsers; kennt der das Format nicht (Safari vor 16.4, Chrome vor 103), rechnet Entpacken selbst.
@@ -81,11 +81,12 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 })(window);
 </script>
 <script>// Startseite: der eigene Wagen von hinten an der Ohligsmuehle, das Kennzeichen ist das Eingabefeld. Ein Baustein fuer beides, den oeffentlichen Eingang der Alpha (alpha/index.html) und das Startbild im Spiel (js/main.js)
-// Bild: eine Filmschleife der Strasse, davor der Wagen als freigestelltes Standbild je Auto und Lack, darauf das Schild (js/schild.js). Alles aus einer Kamera gedreht (tools/start, docs/startseite.md). Das Spiel zeichnet dahinter nicht
+// Bild: eine Filmschleife der Strasse, davor der Wagen als freigestelltes Standbild je Auto und Lack, darauf das Schild (js/schild.js). Alles aus einer Kamera gedreht (tools/start, docs/startseite.md). Das Spiel zeichnet dahinter nicht, erst beim Losfahren steht es an derselben Stelle bereit und uebernimmt (flug)
 (function (root) {
   'use strict'; if (root.Start) return;
   // Lagen im Bild, von tools/start/packen.py eingetragen. hoch, quer: Ausschnitt der Schleifen; gruen: Ampel; w: je Auto Bild r, Schild k, Heckscheibe h, Licht auf dem Schild l (oben, unten)
   const D = /*DATEN*/{"hoch":[610,0,780,1560],"quer":[0,100,2000,1150],"boden":1178,"gruen":[420,330,640,760],"w":{"w0":{"r":[650,647,700,853],"k":[910.56,924.44,185.0,41.11],"h":[1000,796],"l":[[187,173,139],[177,162,113]]},"w1":{"r":[650,612,700,888],"k":[906.67,908.33,193.33,42.78],"h":[1000,768],"l":[[187,172,136],[177,160,109]]},"w2":{"r":[650,685,700,815],"k":[902.78,925.0,200.0,42.22],"h":[1000,820],"l":[[212,196,153],[209,192,140]]},"w3":{"r":[650,654,700,846],"k":[891.67,903.33,224.44,50.0],"h":[1000,792],"l":[[189,173,138],[178,162,112]]},"w4":{"r":[650,532,700,968],"k":[897.78,1018.33,208.89,46.11],"h":[1000,761],"l":[[177,163,126],[163,147,95]]},"w5":{"r":[650,635,700,865],"k":[905.0,910.56,196.11,43.33],"h":[1000,783],"l":[[195,180,145],[186,170,128]]},"w6":{"r":[650,535,700,965],"k":[896.11,884.44,215.56,47.22],"h":[1000,711],"l":[[197,182,145],[191,175,129]]}}}/*ENDE*/;
+  const HOR = .582 * 1560, FOC = .86 * 1560, FERN = 40;      // Horizont und Brennweite des Drehs in Bildpunkten (K in tools/start/dreh.js). FERN: so weit weg gilt die Strasse, wenn die Kamera losfaehrt
   const E = .5, S = root.Schild, KLEIN = Math.min(screen.width, screen.height) < 700, RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches;      // E: Einheiten der Seite je Bildpunkt des Drehs
   const CSS = `
 #start{position:fixed;inset:0 0 calc(0px - var(--fuss,0px));z-index:900;overflow:hidden;background:#0b0814;color:#f3f4f6;font:500 17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;--sf:B7,"Arial Narrow",-apple-system,sans-serif;--l:env(safe-area-inset-left);--r:env(safe-area-inset-right);--b:max(env(safe-area-inset-bottom),var(--fuss,0px))}
@@ -129,9 +130,9 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 #start.nah .sBoden{opacity:.3}#start.nah .sFuss{opacity:0;pointer-events:none}
 #start.nah .sUnten{bottom:auto;top:var(--taste,60%);transform:translateY(-100%);transition:none}#start.nah .sLeise,#start.nah .sSatz,#start.nah .sHaus{display:none}
 #start.los .sUnten,#start.los .sFuss{opacity:0;transform:translateY(16px);pointer-events:none}
-#start.los .sGruen{opacity:1}
-#start.los .sNacht{opacity:1;transition:opacity .42s .72s ease-in}
-#start.los .sWelt{transition:transform 1.16s cubic-bezier(.66,0,.88,.42)}
+#start.los .sBoden{opacity:0}
+#start.frei .sGruen{opacity:1}
+#start.dunkel .sNacht{opacity:1;transition:opacity .42s .72s ease-in}
 .sBlatt{position:absolute;inset:0;z-index:3;overflow:auto;touch-action:pan-y;background:rgba(8,6,14,.96);padding:calc(env(safe-area-inset-top) + 34px) 26px calc(env(safe-area-inset-bottom) + 30px)}.sBlatt>div{max-width:480px;margin:0 auto!important}
 .sBlatt h2{font:700 34px/1 var(--sf);text-transform:uppercase;margin-bottom:16px!important}.sBlatt p{font-size:15px;line-height:1.55;color:#c9ccd4;margin-bottom:14px!important}.sBlatt a{color:#ff8a66;text-decoration:underline;text-underline-offset:3px}.sBlatt .sLos{width:100%;margin-top:6px!important}
 @media (min-aspect-ratio:31/50){.sBoden{height:100%;background:linear-gradient(90deg,transparent 52%,rgba(6,5,12,.5) 74%,rgba(6,5,12,.78)),linear-gradient(transparent 70%,rgba(6,5,12,.55))}}
@@ -139,7 +140,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 @media (min-aspect-ratio:13/10) and (max-height:480px){.sLos,.sHaus{height:52px;font-size:21px!important}.sUnten{bottom:calc(var(--b) + 40px)}.sFuss{bottom:calc(var(--b) + 6px)}.sSatz{font-size:26px;margin-bottom:10px!important}.sLeise{height:38px}}
 @media (max-width:360px){.sLos{font-size:22px!important}.sHaus{font-size:18px!important}.sHaus svg{width:20px;height:20px}}
 @media (max-aspect-ratio:31/50) and (max-height:620px){.sSatz{margin-bottom:10px!important}.sSatz small{font-size:14px}.sLos,.sHaus{height:54px}.sLeise{height:38px}}
-@media (prefers-reduced-motion:reduce){.sTief,.sStrich{animation:none!important}.sWelt,#start.los .sWelt{transition:none}.nah .sStrich{opacity:.8}}`;
+@media (prefers-reduced-motion:reduce){.sTief,.sStrich{animation:none!important}.sWelt{transition:none}.nah .sStrich{opacity:.8}}`;
   const HTML = `<div class="sWelt"><div class="sTief"><img class="sBild" alt=""><video class="sFilm" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video><img class="sGruen" alt=""><div class="sWagen"><img alt=""><div class="sTafel"><canvas width="1040" height="220"></canvas><i class="sStrich"></i></div></div></div></div>
 <div class="sBoden"></div><div class="sNacht"></div><button id="sSchild" type="button"></button>
 <form autocomplete="off" novalidate><input id="sFeld" name="eingabe" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" tabindex="-1">
@@ -157,7 +158,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
       X.form.addEventListener('submit', e => { e.preventDefault(); this._weiter(); }); X.los.addEventListener('mousedown', e => { if (this.nah) e.preventDefault(); }); X.haus.addEventListener('click', () => this._los('haus')); X.leise.addEventListener('click', () => this.bei.leise && this.bei.leise());
       X.kontakt.addEventListener('input', () => { X.los.disabled = !this.bei.gut(X.kontakt.value); this.hinweis(''); });
       X.film.addEventListener('playing', () => { X.film.classList.add('da'); setTimeout(() => { if (X.film.classList.contains('da')) X.bild.style.visibility = 'hidden'; }, 700); });
-      const passt = () => { if (this.an) this._lage(false); }; addEventListener('resize', passt); if (root.visualViewport) { visualViewport.addEventListener('resize', () => this.an && this.nah && this._lage(true)); visualViewport.addEventListener('scroll', () => this.an && this.nah && this._lage(false)); }
+      const passt = () => { if (this.flieg) this.weg(); else if (this.an) this._lage(false); }; addEventListener('resize', passt); if (root.visualViewport) { visualViewport.addEventListener('resize', () => this.an && this.nah && this._lage(true)); visualViewport.addEventListener('scroll', () => this.an && this.nah && this._lage(false)); }
       document.addEventListener('visibilitychange', () => { if (this.an && !this.los) document.hidden ? X.film.pause() : this._spielen(); }); if (!RUHIG && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { if (this.an && !this.nah && !this.los) X.wagen.style.transform = `translate(${((e.clientX / innerWidth - .5) * -7).toFixed(2)}px,${((e.clientY / innerHeight - .5) * -2).toFixed(2)}px)`; });
       S.laden().then(() => this._malen());
     }
@@ -168,9 +169,9 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 
     // --- Ein und aus ---
     zeigen() {
-      const X = this.x; this.los = false; this.wunsch = null; this.e.classList.remove('los'); X.welt.classList.remove('weich'); this.e.hidden = false; this.an = true; this._quer = null; this._auto(); this._lage(false); X.los.classList.remove('wartet'); if (this.art) this._knoepfe();
+      const X = this.x; this._halt(); this.los = false; this.wunsch = null; this.e.classList.remove('los', 'frei', 'dunkel'); X.welt.classList.remove('weich'); this.e.hidden = false; this.an = true; this._quer = null; this._auto(); this._lage(false); X.los.classList.remove('wartet'); if (this.art) this._knoepfe();
     }
-    weg() { if (!this.an) return; const X = this.x; this.an = false; this.nah = false; X.feld.blur(); this.e.classList.remove('nah', 'los'); this.e.hidden = true; X.film.pause(); X.film.classList.remove('da'); X.film.removeAttribute('src'); X.film.load(); this._quer = null; }
+    weg() { if (!this.an) return; const X = this.x; this.an = false; this.nah = false; X.feld.blur(); this.e.hidden = true; this._halt(); this.e.classList.remove('nah', 'los', 'frei', 'dunkel'); X.film.pause(); X.film.classList.remove('da'); X.film.removeAttribute('src'); X.film.load(); this._quer = null; }
     _spielen() { const f = this.x.film; if (RUHIG || !f.getAttribute('src')) return; const p = f.play(); if (p) p.catch(() => { /* Stromsparmodus: das Standbild bleibt stehen */ }); }
 
     // --- Lage der Kamera ---
@@ -180,9 +181,8 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
       let s = Math.max(w / C[2], h / C[3]) * 1.002, x, y; const klemm = (v, a, b) => Math.min(Math.max(v, a), b), decke = () => { x = klemm(x, w - (C[0] + C[2]) * s, -C[0] * s); y = klemm(y, h - (C[1] + C[3]) * s, -C[1] * s); };
       if (quer) { x = w / 2 - 1000 * s; y = w / h > 1.95 ? h - 1128 * s : h * .955 - D.boden * s; decke(); } else { x = w / 2 - 1000 * s; y = -C[1] * s - Math.max(0, C[3] * s - h) * .35; decke(); const u = X.satz.hidden ? 1e9 : X.satz.getBoundingClientRect().top; if (u > 0 && !this.nah && !this.los) y -= klemm((W.k[1] + W.k[3]) * s + y + 26 - u, 0, h * .3); }      // auf kurzen Schirmen rueckt das Schild ueber den Text
       const kx = W.k[0] + W.k[2] / 2, ky = W.k[1] + W.k[3] / 2; this.ruhe = [x, y, s];
-      if (this.los) { const z = s * 4.8; x = (W.h[0] * s + x) + (w / 2 - (W.h[0] * s + x)) * .8 - W.h[0] * z; y = (W.h[1] * s + y) + (h * .47 - (W.h[1] * s + y)) * .8 - W.h[1] * z; s = z; }
-      else if (this.nah) { const v = root.visualViewport, vt = v ? v.offsetTop : 0, vh = v ? v.height : h; s = Math.max(s, Math.min(w * .86, 470, vh * 1.9) / W.k[2]); const platz = vh - 84; x = w / 2 - kx * s; y = vt + platz * .56 - ky * s; this.e.style.setProperty('--taste', Math.round(vt + vh - 14) + 'px'); }
-      X.welt.classList.toggle('weich', !!weich || this.los); X.welt.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${(s / E).toFixed(5)})`;
+      if (this.nah) { const v = root.visualViewport, vt = v ? v.offsetTop : 0, vh = v ? v.height : h; s = Math.max(s, Math.min(w * .86, 470, vh * 1.9) / W.k[2]); const platz = vh - 84; x = w / 2 - kx * s; y = vt + platz * .56 - ky * s; this.e.style.setProperty('--taste', Math.round(vt + vh - 14) + 'px'); }
+      X.welt.classList.toggle('weich', !!weich); X.welt.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${(s / E).toFixed(5)})`;
       { const p = Math.max(10, (this.nah ? 0 : 22) - W.k[3] * s / 2), t = X.schild.style; t.left = x + W.k[0] * s - p + 'px'; t.top = y + W.k[1] * s - p + 'px'; t.width = W.k[2] * s + 2 * p + 'px'; t.height = W.k[3] * s + 2 * p + 'px'; }
     }
     _heran(an) { if (this.los) return; clearTimeout(this.hT); if (!an) { this.hT = setTimeout(() => { if (document.activeElement === this.x.feld) return; this.nah = false; this.e.classList.remove('nah'); this._lage(true); this._malen(); this._knoepfe(); }, 60); return; } this.nah = true; this.e.classList.add('nah'); this._lage(true); this._malen(); this._knoepfe(); }
@@ -219,9 +219,25 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     spiel(sp) { Object.assign(this.sp, sp); if (sp.quellen && !this.x.fuss.querySelector('.sQ')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'sQ'; b.textContent = 'Quellen'; b.onclick = () => this.blatt('Quellen', this.sp.quellen); if (this.x.fuss.childNodes.length) this.x.fuss.append(' · '); this.x.fuss.append(b); } if (this.art === 'bereit') this._knoepfe(); }
     fortschritt(v) { this.v = Math.max(this.v, v); this.x.los.lastElementChild.style.transform = `scaleX(${this.v})`; }
     bereit() { this.fertig = true; this.fortschritt(1); this.x.los.classList.remove('wartet'); this.x.haus.style.opacity = ''; this._knoepfe(); const w = this.wunsch; if (w && this.art === 'bereit' && !this.nah) { this.wunsch = null; this._los(w); } }
-    // Hinein: Ampel gruen, die Kamera stuerzt durch die Heckscheibe, dann ist es dunkel
-    async hinein() { if (this.los) return; this.los = true; this.x.wagen.style.transform = ''; this.e.classList.add('los'); this._lage(true); await new Promise(r => setTimeout(r, RUHIG ? 420 : 1160)); }
-    async abblenden() { if (this.los) return; this.los = true; this.e.classList.add('los'); await new Promise(r => setTimeout(r, 1150)); }
+    // Losfahren: Die Tasten gehen weg, frei macht die Ampel gruen. Der Film laeuft weiter, bis das Spiel dahinter bereitsteht
+    hinein(frei) { if (this.los) return; this.los = true; this.e.classList.add('los'); this.e.classList.toggle('frei', !!frei); }
+    // Was das Spiel wissen muss, um dasselbe Bild zu zeichnen: Brennweite und Horizont in Schirmhoehen, Steigung zur Mitte der Heckscheibe, Stelle im Film und seine Laenge
+    kamera() { const [, y, s] = this.ruhe, h = this.e.clientHeight, f = this.x.film; return { foc: FOC * s / h, hor: (HOR * s + y) / h, scheibe: (HOR - this.W.h[1]) / FOC, zeit: f.currentTime || 0, lang: f.duration || 10 }; }
+    // Erste Haelfte der Fahrt in den Wagen. B: Bahn der Kamera (js/hinein.js), das Spiel dahinter faehrt dieselbe. Strasse und Wagen wachsen verschieden schnell, weil sie verschieden weit weg sind.
+    // Es laeuft als Animation des Browsers und stockt darum nicht, wenn das Spiel gerade rechnet; zeit() sagt dem Spiel, wo sie steht
+    flug(B) {
+      const X = this.x, [x, y, s] = this.ruhe, vx = 1000 * s + x, vy = HOR * s + y, N = 60, W = [], C = [], A = [], px = v => v.toFixed(2) + 'px', m = q => { const v = getComputedStyle(q).transform.match(/matrix\(([^)]+)\)/); return v ? v[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0]; }, tief = X.welt.firstElementChild, atem = m(tief), maus = m(X.wagen); let e = B.dauer; for (let i = 0; i <= 200; i++) { const t = B.dauer * i / 200; if (B.lage(t).a < .004) { e = t; break; } }
+      for (let i = 0; i <= N; i++) { // je Ebene: um den Fluchtpunkt vergroessern, dazu hebt sich die Kamera
+        const o = i / N, L = B.lage(e * o), vor = B.hinten - L.z, auf = L.y - B.hoch, f = FERN / (FERN - vor), n = Math.max(.12, B.d0 - vor), k = B.d0 / n / f, r = 1 - Math.min(1, o * 1.6); W.push({ offset: o, transform: `translate(${px(vx - 1000 * s * f)},${px(vy - HOR * s * f + auf * FOC * s / (FERN - vor))}) scale(${(s * f / E).toFixed(5)})` });
+        C.push({ offset: o, transform: `translate(${px(maus[4] * r)},${px(maus[5] * r + auf * FOC * E * (1 / n - 1 / (FERN - vor)) / f)}) scale(${k.toFixed(5)})` }); A.push({ offset: o, opacity: L.a.toFixed(3) }); }
+      const D = { duration: e * 1000, fill: 'both', easing: 'linear' }; X.welt.classList.remove('weich'); X.wagen.style.transformOrigin = `500px ${HOR * E}px`; tief.style.animation = 'none';
+      this.flieg = [X.welt.animate(W, D), X.wagen.animate(C, D), this.e.animate(A, D), tief.animate([{ transform: `scale(${atem[0]})` }, { transform: 'none' }], { ...D, easing: 'ease-in-out' })];
+    }
+    // Ohne Fahrt, wenn das System ruhige Bilder will: nur ausblenden
+    blende() { this.flieg = [this.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'both' })]; }
+    zeit() { return this.flieg ? (this.flieg[0].currentTime || 0) / 1000 : 0; }
+    _halt() { if (!this.flieg) return; for (const a of this.flieg) a.cancel(); this.flieg = null; const X = this.x; X.wagen.style.transform = X.wagen.style.transformOrigin = X.welt.firstElementChild.style.animation = ''; }
+    async abblenden() { if (this.los) return; this.los = true; this.e.classList.add('los', 'dunkel'); await new Promise(r => setTimeout(r, 1150)); }
     blatt(titel, html) { const b = document.createElement('div'); b.className = 'sBlatt'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.innerHTML = `<div><h2>${titel}</h2>${html}<button class="sLos" type="button">Schließen</button></div>`; b.querySelector('.sLos').addEventListener('click', () => b.remove()); this.e.appendChild(b); b.querySelector('.sLos').focus({ preventScroll: true }); }
     ende() { this.weg(); this.e.remove(); }
   }
@@ -231,7 +247,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.42.0-946675', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.43.0-f9148f', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
@@ -255,7 +271,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     const D = await (holen.p || (holen.p = holen())); holen.p = null; const roh = Uint8Array.from(atob(schluessel), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', roh, 'AES-GCM', false, ['decrypt']), P = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: D.subarray(4, 16) }, k, D.subarray(16)));
     const { K, teil, text } = await auspacken(P), einzeln = [...K.w, ...Object.values(K.autos || {}).flatMap(q => Object.values(q)), K.halle];
     const A = {}; for (const n in K.daten) A[n] = K.daten[n][2] === 'json' ? JSON.parse(text(K.daten[n])) : URL.createObjectURL(new Blob([teil(K.daten[n])], { type: K.daten[n][2] }));
-    // Abschnitte der Strecke und weitere Autos: einzeln holen und entschluesseln, danach im Zwischenspeicher des Browsers behalten
+    // Abschnitte der Karte und weitere Autos: einzeln holen und entschluesseln, danach im Zwischenspeicher des Browsers behalten
     let lager = null; try { lager = window.caches ? await caches.open('b7') : null; if (lager) lager.keys().then(L => { for (const q of L) if (!einzeln.some(n => q.url.endsWith(n + '.bin'))) lager.delete(q); }).catch(() => { }); } catch (e) { lager = null; }
     const datei = async n => { const u = 'w/' + n + '.bin'; let r = null; try { r = lager && await lager.match(u); } catch (e) { r = null; } let b = r ? new Uint8Array(await r.arrayBuffer()) : null; if (!b || b.length < 30) { r = await fetch(u); if (!r.ok) { if (r.status === 404 && !(window.GAME && window.GAME.mode === 'drive')) frisch(); throw new Error('Abschnitt ' + r.status); } b = new Uint8Array(await r.arrayBuffer()); if (lager) lager.put(u, new Response(b.slice())).catch(() => { }); } return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12))); }, hol = nr => datei(K.w[nr]);
     // nur: 'aussen' die Aussenform allein (Autohaus), 'ton' die Aufnahmen des Motors allein
