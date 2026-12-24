@@ -46,8 +46,8 @@ s31-7066d349.bin
 s32-402d5e7e.bin
 s33-fee0d37d.bin
 s34-c0918f2f.bin
-s35-5ccef633.bin
-s36-8eab4544.bin
+s35-9ebc18ec.bin
+s36-efc82bc9.bin
 t1-2e152319.bin
 t2-60712406.bin
 t3-d2c9a504.bin
