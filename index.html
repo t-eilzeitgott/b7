@@ -18,7 +18,7 @@
 @font-face{font-family:JBM;src:url(jbmono.woff) format("woff");font-weight:100 800;font-display:swap}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:none}
-#tor{position:fixed;inset:0;z-index:1000;color:#f3f5f8;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .9s ease;-webkit-user-select:none;user-select:none}
+#tor{position:fixed;inset:0 0 calc(0px - var(--fuss,0px));z-index:1000;color:#f3f5f8;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .9s ease;-webkit-user-select:none;user-select:none}
 #tor.aus{opacity:0;pointer-events:none}
 #tal{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lage{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 15vh) 28px 0;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -121,7 +121,9 @@ html,body{height:100%;background:#05070d;overflow:hidden;overscroll-behavior:non
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.28.4-e20a74', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.28.5-4fa9f8', $ = id => document.getElementById(id), warte = ms => new Promise(r => setTimeout(r, ms));
+  // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
+  const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
   const ruf = async (f, d) => { const r = await fetch(API + f, { method: 'POST', keepalive: f === 'b7_messung' && JSON.stringify(d).length < 6e4, headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error('Server ' + r.status); return r.json(); };
 
