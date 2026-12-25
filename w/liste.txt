@@ -55,8 +55,15 @@ s40-cf1dba48.bin
 s41-95f94f51.bin
 s42-b5d47a66.bin
 s43-5a5e9c48.bin
-s44-071e8108.bin
-s45-6fc55265.bin
+s44-a1ae866b.bin
+s45-4e9f96e1.bin
+s46-64fdd341.bin
+s47-aec3484b.bin
+s48-c08ed3ab.bin
+s49-2bd387e8.bin
+s50-18f1a712.bin
+s51-7bcc389b.bin
+s52-e13c8540.bin
 t1-2e152319.bin
 t2-60712406.bin
 t3-d2c9a504.bin
