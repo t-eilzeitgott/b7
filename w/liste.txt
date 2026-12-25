@@ -11,6 +11,7 @@ i3-7cd12c01.bin
 i4-a777fdbb.bin
 i5-909f9bbc.bin
 i6-bf147619.bin
+k1-40ecaa02.bin
 s00-30943901.bin
 s01-dcff980a.bin
 s02-123adb5b.bin
