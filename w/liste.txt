@@ -7,9 +7,11 @@ a6-ab1cc384.bin
 d-bare2-a9ecee38.bin
 d-boden-af1e0d2d.bin
 d-cockpit-43994091.bin
-d-fern-a535bde1.bin
-d-fernC-5f13c5e9.bin
-d-fernE-44840439.bin
+d-fern-c94c789e.bin
+d-fernC-a6417a4b.bin
+d-fernC2-abd80b8f.bin
+d-fernE-00548d8d.bin
+d-fernE2-b26f9209.bin
 d-leute-01a62255.bin
 d-meta-9ee656ae.bin
 d-stuck-5364c52d.bin
@@ -18,7 +20,7 @@ d-verkehr-9138795a.bin
 d-wagen-213686ed.bin
 d-wagenJ-7f42125e.bin
 d-wegweiser-e73a6383.bin
-d-welt-4d376a38.bin
+d-welt-9999a9b4.bin
 d-zeichen-c757e9ed.bin
 h1-8f8fcc76.bin
 i1-31867d01.bin
@@ -27,7 +29,7 @@ i3-5e295378.bin
 i4-7e733638.bin
 i5-70ce0e0f.bin
 i6-8023b168.bin
-k1-e78bbf71.bin
+k1-c608ef2f.bin
 s00-8716b6b5.bin
 s01-41b2d386.bin
 s02-767f5eb5.bin
@@ -87,8 +89,12 @@ s55-8ad47120.bin
 s56-c2b0ad2f.bin
 s57-07ea4b57.bin
 s58-0d805225.bin
-s59-e43efd86.bin
-s60-d9bdfd7a.bin
+s59-a209c0d0.bin
+s60-77c2f7cc.bin
+s61-6521074f.bin
+s62-bc361745.bin
+s63-b1f3e465.bin
+s64-e6453802.bin
 t1-2e152319.bin
 t2-60712406.bin
 t3-d2c9a504.bin
