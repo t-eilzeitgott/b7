@@ -44,14 +44,15 @@ s29-285aa310.bin
 s30-73a2c191.bin
 s31-caf9e4eb.bin
 s32-7781fc1f.bin
-s33-27ae99d7.bin
-s34-75b78e15.bin
+s33-07cf1042.bin
+s34-fcbd2344.bin
 s35-90f74b66.bin
 s36-0589bd99.bin
 s37-deeb8a76.bin
 s38-b2ed72dc.bin
 s39-226ab9c7.bin
 s40-0e9d3ade.bin
+s41-95f94f51.bin
 t1-2e152319.bin
 t2-60712406.bin
 t3-d2c9a504.bin
