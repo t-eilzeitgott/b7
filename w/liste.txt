@@ -11,7 +11,7 @@ i3-7cd12c01.bin
 i4-a777fdbb.bin
 i5-909f9bbc.bin
 i6-bf147619.bin
-k1-24178618.bin
+k1-69d410a2.bin
 s00-4b879dcd.bin
 s01-77259ed1.bin
 s02-123adb5b.bin
@@ -38,7 +38,7 @@ s22-1a9c0940.bin
 s23-d9655d0f.bin
 s24-d4abfea1.bin
 s25-0155e539.bin
-s26-29046dd3.bin
+s26-8ab35930.bin
 s27-74c355b2.bin
 s28-962b8eb8.bin
 s29-285aa310.bin
@@ -54,7 +54,7 @@ s38-b2ed72dc.bin
 s39-226ab9c7.bin
 s40-c799fffb.bin
 s41-95f94f51.bin
-s42-e017c57c.bin
+s42-f725bd57.bin
 s43-5a5e9c48.bin
 s44-5645f2c3.bin
 s45-5b7396fe.bin
@@ -75,4 +75,4 @@ t2-60712406.bin
 t3-d2c9a504.bin
 t4-eabe7169.bin
 t6-e52332c5.bin
-z1-c7349020.bin
+z1-a115d287.bin
