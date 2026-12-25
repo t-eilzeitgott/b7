@@ -606,7 +606,8 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
       stark = clamp(stark * P.kraft, 0, 1); leicht = clamp(leicht * P.kraft, 0, 1); const g = P.pad, m = g && g.vibrationActuator; if (!m) return; if (stark + leicht < .04) { if (P.ruettelt) { P.ruettelt = false; try { const q = m.reset && m.reset(); if (q && q.catch) q.catch(() => { }); } catch (e) { /* egal */ } } return; } P.ruettelt = true;
       try { const q = m.playEffect ? m.playEffect('dual-rumble', { startDelay: 0, duration: ms || 150, strongMagnitude: stark, weakMagnitude: leicht }) : m.pulse && m.pulse(Math.max(stark, leicht), ms || 150); if (q && q.catch) q.catch(() => { }); } catch (e) { /* kann es nicht */ }
     },
-    takt, belegung, zeichen, wach() { P.aktiv && an(); }, neu() { if (alle().length) { bau(); start(); } }
+    takt, belegung, zeichen, sperre: false, will: -1, lass() { ab(); }, wach() {      // sperre: Der Spieler hat Daumen oder Tasten gewaehlt, das Lenkrad drueckt sich nicht mehr vor. will: dieses Geraet nehmen
+      P.aktiv && an(); }, neu() { if (alle().length) { bau(); start(); } }
   };
   root.PAD = P;
 
@@ -623,14 +624,14 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   function takt(now) {
     if (now === letzt) return; letzt = now; const L = alle(); if (!L.length) { if (P.da) weg(); return; }
     // Es zaehlt der, an dem zuletzt etwas gedrueckt wurde
-    let g = L.find(q => q.index === nr); if (L.length > 1 || !g) for (const q of L) if (q !== g && q.buttons.some(b => b.pressed)) { g = q; break; } if (!g) g = L[0]; const R = istRad(g); if (g.index !== nr || !P.da || R !== P.rad) { if (P.rad && !R) root.RAD.ende(); nr = g.index; P.da = true; P.rad = R; if (R) root.RAD.nimm(g); P.art = R ? root.RAD.art : artVon(g.id); document.body.dataset.pad = P.art; zeichen(); } P.pad = g;
+    let g = L.find(q => q.index === (P.will >= 0 ? P.will : nr)); if (g && g.index === P.will) P.will = -1; else if (P.will >= 0) { P.will = -1; g = L.find(q => q.index === nr); } if (L.length > 1 || !g) for (const q of L) if (q !== g && q.buttons.some(b => b.pressed)) { g = q; break; } if (!g) g = L[0]; const R = istRad(g); if (g.index !== nr || !P.da || R !== P.rad) { if (P.rad && !R) root.RAD.ende(); nr = g.index; P.da = true; P.rad = R; if (R) root.RAD.nimm(g); P.art = R ? root.RAD.art : artVon(g.id); document.body.dataset.pad = P.art; zeichen(); } P.pad = g;
     const a = lies(g); [P.x, P.y] = tot(a[0], a[1], .11); [P.rx, P.ry] = tot(a[2], a[3], .14); if (P.y && Math.abs(P.x) < .06) P.x = 0; P.gas = P.rad ? root.RAD.gas : zug(roh[RT]); P.bremse = P.rad ? root.RAD.bremse : zug(roh[LT]); let neu = P.rad && root.RAD.bewegt || Math.hypot(P.x, P.y) > .35 || Math.hypot(P.rx, P.ry) > .35 || P.gas > .15 || P.bremse > .15;
     for (let i = 0; i < PL; i++) { P.vor[i] = P.k[i]; const w = roh[i], an_ = P.k[i] ? w > .3 : w > .5; P.k[i] = an_ ? 1 : 0; if (P.k[i] && !P.vor[i]) { P.seit[i] = now; neu = true; } }
-    if (neu && !P.aktiv) an(); if (!P.aktiv) return; const m = modus(); if (P.rad) { if (m === 'drive') P.rx = roh[KR] - roh[KL]; if (root.RAD.lernt) { P.tot = true; E = F = null; ring(); leiste(''); return; } } if (m !== wo) { wo = m; P.tot = true; wachen(m === 'drive'); if (m === 'drive') { P.lenk = 0; P.ruckL = P.schlag = 0; P.bankL = 1e9; erklaer(); } else P.ruettel(0, 0); }
+    if (neu && !P.aktiv && !(P.rad && P.sperre)) an(); if (!P.aktiv) return; const m = modus(); if (P.rad) { if (m === 'drive') P.rx = roh[KR] - roh[KL]; if (root.RAD.lernt) { P.tot = true; E = F = null; ring(); leiste(''); return; } } if (m !== wo) { wo = m; P.tot = true; wachen(m === 'drive'); if (m === 'drive') { P.lenk = 0; P.ruckL = P.schlag = 0; P.bankL = 1e9; erklaer(); } else P.ruettel(0, 0); }
     if (P.tot) { P.tot = P.k.some(v => v); if (P.tot && m !== 'drive') { ring(); return; } } if (m === 'drive') fahrt(now); else if (m !== 'drohne') menue(now, m); ton(now);
   }
   const lauf = now => { if (!P.da && !alle().length) { laeuft = false; return; } requestAnimationFrame(lauf); takt(now); }, start = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(lauf); } };
-  addEventListener('gamepadconnected', e => { if (!gueltig(e.gamepad)) return; bau(); start(); setTimeout(() => { if (P.da) sag(P.rad ? RADBILD + 'Lenkrad verbunden' : BILD + 'Controller verbunden', 2400); }, 60); }); addEventListener('gamepaddisconnected', () => { if (!alle().length) weg(); });
+  addEventListener('gamepadconnected', e => { if (!gueltig(e.gamepad)) return; P.sperre = false; bau(); start(); setTimeout(() => { if (P.da) sag(P.rad ? RADBILD + 'Lenkrad verbunden' : BILD + 'Controller verbunden', 2400); }, 60); }); addEventListener('gamepaddisconnected', () => { if (!alle().length) weg(); });
   setTimeout(() => { if (alle().length) { bau(); start(); } }, 0);      // erst, wenn das Skript ganz gelaufen ist: Meldet ein Browser das Geraet schon beim Laden, fehlten sonst taste und modus
   // Wieder Finger, Maus oder Tastatur
   const ab = e => { if (!P.aktiv || e && e.isTrusted === false || e && e.type === 'keydown' && /^(Audio|Volume|Media)/.test(e.key)) return; P.aktiv = false; document.body.classList.remove('mitpad', 'mitrad'); P.ruettel(0, 0); if (P.rad) root.RAD.still(); wachen(false); ring(); leiste(''); wo = ''; };
@@ -688,7 +689,9 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   function waehle(e) { F = e; if (!e) return; merke.set(E[0][0], e); e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   function menue(now, m) {
     const e = nah(); if (!e) { E = F = null; ring(); leiste(''); return; } if (!E || E[1] !== e[1]) { E = e; F = null; P.spalte = undefined; const alt = merke.get(e[0][0]); if (alt && alt.isConnected && e[0][0] !== '#start' && e[0][0] !== '#sEin' && nimmt(alt) && sicht(alt)) F = alt; }
-    const id = e[0][0]; if (!F || !F.isConnected || !sicht(F) || !nimmt(F)) waehle(erstes(ziele(e[1]))); if (id === '#padB') zeigBelegung();
+    const id = e[0][0]; const passt = q => !!q && e[0][1].split(',').some(s => q.matches(s) || e[1].querySelector(s) === q); if (!F || !F.isConnected || !sicht(F) || !nimmt(F)) { waehle(erstes(ziele(e[1]))); P.not = passt(F) ? null : F; P.notT = now; }
+    else if (P.not && P.not === F && now - P.notT < 900) { const q = erstes(ziele(e[1])); if (passt(q)) { P.not = null; waehle(q); } }      // der richtige Knopf war noch am Einblenden: nachruecken
+    if (id === '#padB') zeigBelegung();
     const ja = P.art === 'nin' ? RECHTS : UNTEN, nein = P.art === 'nin' ? UNTEN : RECHTS; let dx = P.k[KR] - P.k[KL], dy = P.k[RUNTER] - P.k[HOCH]; if (!dx && !dy && Math.hypot(P.x, P.y) > .55) if (Math.abs(P.x) > Math.abs(P.y)) dx = Math.sign(P.x); else dy = Math.sign(P.y);
     const r = dx * 3 + dy; P.halt = r && r === P.richt ? (P.halt || 0) + 1 : 0; if (!r) { wdh = 0; } else if (r !== P.richt || !wdh) { wdh = 1; wdhT = now + 380; schritt(dx, dy); } else if (now > wdhT && P.halt > 8) { wdh++;      // ein langes Bild ist noch kein Gedrueckthalten
       wdhT = now + (F && F.getAttribute('role') === 'slider' && dx ? wdh > 12 ? 28 : 65 : 115); schritt(dx, dy); } P.richt = r;
@@ -734,7 +737,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.106.0-27e406', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.107.0-d02c39', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
