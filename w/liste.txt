@@ -36,7 +36,7 @@ s21-6c78965b.bin
 s22-8bd88a14.bin
 s23-2c35850a.bin
 s24-34b6f77c.bin
-s25-e19aeaf9.bin
+s25-ced8f331.bin
 s26-33a239f0.bin
 s27-0e575500.bin
 s28-ca6c2a17.bin
@@ -51,6 +51,7 @@ s36-0589bd99.bin
 s37-deeb8a76.bin
 s38-b2ed72dc.bin
 s39-226ab9c7.bin
+s40-0e9d3ade.bin
 t1-2e152319.bin
 t2-60712406.bin
 t3-d2c9a504.bin
