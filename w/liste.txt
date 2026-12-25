@@ -31,9 +31,9 @@ s16-664015e7.bin
 s17-0152c1f7.bin
 s18-394f47c6.bin
 s19-b43501dc.bin
-s20-d1de5b15.bin
-s21-201a64c9.bin
-s22-b4b1c60e.bin
+s20-05de674f.bin
+s21-7aacda58.bin
+s22-87711181.bin
 s23-2c35850a.bin
 s24-34b6f77c.bin
 s25-e19aeaf9.bin
