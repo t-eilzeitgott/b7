@@ -112,4 +112,4 @@ t2-60712406.bin
 t3-d2c9a504.bin
 t4-eabe7169.bin
 t6-e52332c5.bin
-z1-d2a6df0b.bin
+z1-c94ac2c5.bin
