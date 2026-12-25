@@ -69,4 +69,4 @@ t2-60712406.bin
 t3-d2c9a504.bin
 t4-eabe7169.bin
 t6-e52332c5.bin
-z1-081041a6.bin
+z1-957b95b0.bin
