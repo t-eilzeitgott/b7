@@ -131,4 +131,4 @@ t3-d2c9a504.bin
 t4-eabe7169.bin
 t6-e52332c5.bin
 t7-3980d2fd.bin
-z1-c94ac2c5.bin
+z1-41d88921.bin
