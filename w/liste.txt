@@ -21,8 +21,8 @@ s06-308a3120.bin
 s07-a9c36a1b.bin
 s08-7cd0f101.bin
 s09-ae8a5b02.bin
-s10-4f286c0a.bin
-s11-86597228.bin
+s10-904fc9f1.bin
+s11-2ee8b212.bin
 s12-9847cee5.bin
 s13-94ee5750.bin
 s14-d14b023f.bin
