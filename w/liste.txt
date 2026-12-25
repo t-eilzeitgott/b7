@@ -22,7 +22,7 @@ s07-a9c36a1b.bin
 s08-7cd0f101.bin
 s09-ae8a5b02.bin
 s10-904fc9f1.bin
-s11-074447da.bin
+s11-b6f79af1.bin
 s12-4160ee8a.bin
 s13-94ee5750.bin
 s14-d14b023f.bin
@@ -62,4 +62,4 @@ t2-60712406.bin
 t3-d2c9a504.bin
 t4-eabe7169.bin
 t6-e52332c5.bin
-z1-7c4d5f39.bin
+z1-081041a6.bin
