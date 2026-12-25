@@ -620,7 +620,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   // --- In der Fahrt ---------------------------------------------------------------------------------------------------
   const frisch = i => P.k[i] && !P.vor[i], klick = s => { const e = typeof s === 'string' ? $(s) : s; if (e && !e.disabled) e.click(); };
   function fahrt(now) {
-    ring(); leiste(''); const G_ = G(), BL = G_.blinker; if (frisch(MENUE)) { klick('#bPause'); return; } if (frisch(OBEN)) klick('#bCam'); if (frisch(LINKS)) klick('#bWipe'); if (frisch(HOCH)) { const b = $('#bLicht'); if (b && !b.hidden) klick(b); } if (frisch(RUNTER)) klick('#bZig'); if (frisch(ZEIGEN)) { klick('#bPause'); belegung(); return; }
+    const ruf = $('#ruf'), ruft = !!ruf && !ruf.hidden; ring(); if (ruft) leiste('ruf', [[HOCH, 'Annehmen'], [RUNTER, 'Ablehnen']]); else leiste(''); const G_ = G(), BL = G_.blinker; if (frisch(MENUE)) { klick('#bPause'); return; } if (frisch(OBEN)) klick('#bCam'); if (frisch(LINKS)) klick('#bWipe'); if (ruft) { if (frisch(HOCH)) klick('#rJa'); if (frisch(RUNTER)) klick('#rNein'); } else { if (frisch(HOCH)) { const b = $('#bLicht'); if (b && !b.hidden) klick(b); } if (frisch(RUNTER)) klick('#bZig'); } if (frisch(ZEIGEN)) { klick('#bPause'); belegung(); return; }
     // Beide Schultertasten zusammen: Warnblinker
     if ((frisch(LB) || frisch(RB)) && P.k[LB] && P.k[RB]) { BL.taste(3); P.warn = 0; } else if (frisch(LB) || frisch(KL)) P.warn = [now, 1]; else if (frisch(RB) || frisch(KR)) P.warn = [now, 2]; if (P.warn && now - P.warn[0] > 70) { BL.taste(P.warn[1]); P.warn = 0; }
   }
@@ -704,7 +704,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.81.0-59ef15', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.83.0-a309e5', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
