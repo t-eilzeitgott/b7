@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="B7">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" as="image" href="s/hoch.webp" media="(max-aspect-ratio:31/50)">
-<link rel="preload" as="image" href="s/quer.webp" media="(min-aspect-ratio:31/50)">
+<link rel="preload" as="image" href="s/hoch.webp?a1f020" media="(max-aspect-ratio:31/50)">
+<link rel="preload" as="image" href="s/quer.webp?a1f020" media="(min-aspect-ratio:31/50)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
@@ -86,7 +86,8 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 (function (root) {
   'use strict'; if (root.Start) return;
   // Lagen im Bild, von tools/start/packen.py eingetragen. hoch, quer: Ausschnitt der Schleifen; gruen: Ampel; w: je Auto Bild r, Schild k, Heckscheibe h, Licht auf dem Schild l (oben, unten)
-  const D = /*DATEN*/{"hoch":[610,0,780,1560],"quer":[0,100,2000,1150],"boden":1178,"gruen":[420,330,640,760],"w":{"w0":{"r":[650,647,700,853],"k":[910.56,924.44,185.0,41.11],"h":[1000,796],"l":[[187,173,139],[177,162,113]]},"w1":{"r":[650,612,700,888],"k":[906.67,908.33,193.33,42.78],"h":[1000,768],"l":[[187,172,136],[177,160,109]]},"w2":{"r":[650,685,700,815],"k":[902.78,925.0,200.0,42.22],"h":[1000,820],"l":[[212,196,153],[209,192,140]]},"w3":{"r":[650,654,700,846],"k":[891.67,903.33,224.44,50.0],"h":[1000,792],"l":[[189,173,138],[178,162,112]]},"w4":{"r":[650,532,700,968],"k":[897.78,1018.33,208.89,46.11],"h":[1000,761],"l":[[177,163,126],[163,147,95]]},"w5":{"r":[650,635,700,865],"k":[905.0,910.56,196.11,43.33],"h":[1000,783],"l":[[195,180,145],[186,170,128]]},"w6":{"r":[650,535,700,965],"k":[896.11,884.44,215.56,47.22],"h":[1000,711],"l":[[197,182,145],[191,175,129]]}}}/*ENDE*/;
+  const D = /*DATEN*/{"hoch":[610,0,780,1560],"quer":[0,100,2000,1150],"boden":1178,"gruen":[420,330,640,760],"w":{"w0":{"r":[650,638,700,862],"k":[910.56,910.56,185.0,40.56],"h":[1000,786],"l":[[188,173,142],[178,162,116]]},"w1":{"r":[650,613,700,887],"k":[907.22,892.22,192.22,42.78],"h":[1000,763],"l":[[187,172,138],[177,160,112]]},"w2":{"r":[650,684,700,816],"k":[908.89,911.11,199.44,41.67],"h":[1000,814],"l":[[213,198,156],[210,194,143]]},"w3":{"r":[650,650,700,850],"k":[901.11,886.67,223.33,49.44],"h":[1000,784],"l":[[190,175,140],[179,163,116]]},"w4":{"r":[650,522,700,978],"k":[898.33,1002.22,208.33,46.67],"h":[1000,748],"l":[[179,165,131],[165,149,100]]},"w5":{"r":[650,627,700,873],"k":[905.56,899.44,195.56,43.33],"h":[1000,774],"l":[[195,180,146],[187,170,126]]},"w6":{"r":[650,527,700,973],"k":[896.67,868.89,214.44,46.67],"h":[1000,701],"l":[[197,181,144],[191,175,129]]}},"v":"a1f020"}/*ENDE*/;
+  const STAND = D.v ? '?' + D.v : '';      // Kennung der Bilder, damit zum neuen Spiel nie alte aus dem Zwischenspeicher kommen
   const HOR = .582 * 1560, FOC = .86 * 1560, FERN = 40;      // Horizont und Brennweite des Drehs in Bildpunkten (K in tools/start/dreh.js). FERN: so weit weg gilt die Strasse, wenn die Kamera losfaehrt
   const E = .5, S = root.Schild, KLEIN = Math.min(screen.width, screen.height) < 700, RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches;      // E: Einheiten der Seite je Bildpunkt des Drehs
   const CSS = `
@@ -170,19 +171,19 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     _gemerkt() { let v = null; try { v = localStorage.getItem('b7.bild'); } catch (e) { v = null; } return v && D.w[v.slice(0, 2)] ? v : 'w00'; }
     // Wagen auf dem Bild: w<Auto><Lack>, gemerkt fuer den naechsten Besuch. Vorher kennt der Eingang das Auto nicht
     wagen(id) { if (!D.w[id.slice(0, 2)]) id = 'w00'; try { localStorage.setItem('b7.bild', id); } catch (e) { /* egal */ } if (id === this.id && this.x.auto.src) return; this.id = id; if (this.an) this._auto(); }
-    _auto() { const X = this.x, W = D.w[this.id.slice(0, 2)], ort = (e, r) => { e.style.left = r[0] * E + 'px'; e.style.top = r[1] * E + 'px'; e.style.width = r[2] * E + 'px'; e.style.height = r[3] * E + 'px'; }; this.W = W; X.auto.src = this.ort + this.id + '.webp'; ort(X.auto, W.r); ort(X.cv, W.k); this._malen(); }
+    _auto() { const X = this.x, W = D.w[this.id.slice(0, 2)], ort = (e, r) => { e.style.left = r[0] * E + 'px'; e.style.top = r[1] * E + 'px'; e.style.width = r[2] * E + 'px'; e.style.height = r[3] * E + 'px'; }; this.W = W; X.auto.src = this.ort + this.id + '.webp' + STAND; ort(X.auto, W.r); ort(X.cv, W.k); this._malen(); }
 
     // --- Ein und aus ---
     zeigen() {
       const X = this.x; this._halt(); this.los = false; this.wunsch = null; this.e.classList.remove('los', 'frei', 'dunkel'); X.welt.classList.remove('weich'); this.e.hidden = false; this.an = true; this._quer = null; this._auto(); this._lage(false); X.los.classList.remove('wartet'); if (this.art) this._knoepfe();
     }
-    weg() { if (!this.an) return; const X = this.x; this.an = false; this.nah = false; X.feld.blur(); this.e.hidden = true; this._halt(); this.e.classList.remove('nah', 'los', 'frei', 'dunkel', 'auf'); X.film.pause(); X.film.classList.remove('da'); X.film.removeAttribute('src'); X.film.load(); this._quer = null; }
+    weg() { if (!this.an) return; const X = this.x, spaet = this.flieg ? 3500 : 0; this.an = false; this.nah = false; X.feld.blur(); this.e.hidden = true; this._halt(); this.e.classList.remove('nah', 'los', 'frei', 'dunkel', 'auf'); X.film.pause(); X.film.classList.remove('da'); clearTimeout(this.wT); this.wT = setTimeout(() => { if (this.an) return; X.film.removeAttribute('src'); X.film.load(); }, spaet); this._quer = null; }      // spaet: den Film erst nach der Fahrt in den Wagen wegraeumen
     _spielen() { const f = this.x.film; if (RUHIG || this.art === 'haus' || !f.getAttribute('src')) return; const p = f.play(); if (p) p.catch(() => { /* Stromsparmodus: das Standbild bleibt stehen */ }); }
 
     // --- Lage der Kamera ---
     _lage(weich) {
       const X = this.x, f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fuss')) || 0, w = innerWidth, h = this.e.clientHeight || innerHeight + f, quer = w / h > .62, C = quer ? D.quer : D.hoch, W = this.W;
-      if (this._quer !== quer) { this._quer = quer; for (const [e, n] of [[X.bild, '.webp'], [X.film, '.mp4']]) { const u = this.ort + (quer ? 'quer' : 'hoch') + n; Object.assign(e.style, { left: C[0] * E + 'px', top: C[1] * E + 'px', width: C[2] * E + 'px', height: C[3] * E + 'px' }); if (e === X.bild) { e.style.visibility = ''; e.src = u; } else if (!RUHIG) { e.classList.remove('da'); e.src = u; } } const g = D.gruen; Object.assign(X.gruen.style, { left: g[0] * E + 'px', top: g[1] * E + 'px', width: g[2] * E + 'px', height: g[3] * E + 'px' }); X.gruen.src = this.ort + 'gruen.webp'; this._spielen(); }
+      if (this._quer !== quer) { this._quer = quer; for (const [e, n] of [[X.bild, '.webp'], [X.film, '.mp4']]) { const u = this.ort + (quer ? 'quer' : 'hoch') + n + STAND; Object.assign(e.style, { left: C[0] * E + 'px', top: C[1] * E + 'px', width: C[2] * E + 'px', height: C[3] * E + 'px' }); if (e === X.bild) { e.style.visibility = ''; e.src = u; } else if (!RUHIG) { e.classList.remove('da'); e.src = u; } } const g = D.gruen; Object.assign(X.gruen.style, { left: g[0] * E + 'px', top: g[1] * E + 'px', width: g[2] * E + 'px', height: g[3] * E + 'px' }); X.gruen.src = this.ort + 'gruen.webp' + STAND; this._spielen(); }
       let s = Math.max(w / C[2], h / C[3]) * 1.002, x, y; const klemm = (v, a, b) => Math.min(Math.max(v, a), b), decke = () => { x = klemm(x, w - (C[0] + C[2]) * s, -C[0] * s); y = klemm(y, h - (C[1] + C[3]) * s, -C[1] * s); };
       if (quer) { x = w / 2 - 1000 * s; y = w / h > 1.95 ? h - 1128 * s : h * .955 - D.boden * s; decke(); } else { x = w / 2 - 1000 * s; y = -C[1] * s - Math.max(0, C[3] * s - h) * .35; decke(); const u = X.satz.hidden ? 1e9 : X.satz.getBoundingClientRect().top; if (u > 0 && !this.nah && !this.los) y -= klemm((W.k[1] + W.k[3]) * s + y + 26 - u, 0, h * .3); }      // auf kurzen Schirmen rueckt das Schild ueber den Text
       const kx = W.k[0] + W.k[2] / 2, ky = W.k[1] + W.k[3] / 2; this.ruhe = [x, y, s];
@@ -228,21 +229,28 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     // Losfahren: Die Tasten gehen weg, frei macht die Ampel gruen. Der Film laeuft weiter, bis das Spiel dahinter bereitsteht
     hinein(frei) { if (this.los) return; this.los = true; this.e.classList.add('los'); this.e.classList.toggle('frei', !!frei); }
     // Was das Spiel wissen muss, um dasselbe Bild zu zeichnen: Brennweite und Horizont in Schirmhoehen, Steigung zur Mitte der Heckscheibe, Stelle im Film und seine Laenge
-    kamera() { const [, y, s] = this.ruhe, h = this.e.clientHeight, f = this.x.film; return { foc: FOC * s / h, hor: (HOR * s + y) / h, scheibe: (HOR - this.W.h[1]) / FOC, zeit: f.currentTime || 0, lang: f.duration || 10 }; }
-    // Erste Haelfte der Fahrt in den Wagen. B: Bahn der Kamera (js/hinein.js), das Spiel dahinter faehrt dieselbe. Strasse und Wagen wachsen verschieden schnell, weil sie verschieden weit weg sind.
-    // Es laeuft als Animation des Browsers und stockt darum nicht, wenn das Spiel gerade rechnet; zeit() sagt dem Spiel, wo sie steht
+    // halt: Das Bild hoert auf zu atmen, damit es noch genau so gross ist, wenn die Fahrt beginnt
+    kamera(halt) { const [, y, s] = this.ruhe, h = this.e.clientHeight, f = this.x.film, a = this._atem(), q = this.x.welt.firstElementChild.style; if (halt) { q.animation = 'none'; q.transform = `scale(${a})`; } return { foc: FOC * s * a / h, hor: ((800 + (HOR - 800) * a) * s + y) / h, scheibe: (HOR - this.W.h[1]) / FOC, zeit: f.currentTime || 0, lang: f.duration || 10 }; }
+    // Das Bild atmet (sTief): Vergroesserung in diesem Augenblick, um den Punkt 1000, 800
+    _atem() { const v = getComputedStyle(this.x.welt.firstElementChild).transform.match(/matrix\(([^)]+)\)/); return v ? +v[1].split(',')[0] : 1; }
+    // Fahrt in den Wagen. B: Bahn der Kamera (js/hinein.js), das Spiel dahinter faehrt dieselbe und zeigt vom ersten Augenblick an dasselbe Bild. Die Seite blendet darum gleich am Anfang aus.
+    // Darf das Spiel das Blech nicht zeichnen (B.huelle aus), bleibt der Wagen stehen, mit ausgeschnittenen Scheiben: Dahinter liegt schon der echte Innenraum. Er waechst um den Fluchtpunkt, bis die Kamera durch die Heckscheibe ist.
+    // Alles sind Animationen des Browsers; zeit() sagt dem Spiel, wo sie stehen
     flug(B) {
       const X = this.x, [x, y, s] = this.ruhe, vx = 1000 * s + x, vy = HOR * s + y, N = 60, W = [], C = [], A = [], px = v => v.toFixed(2) + 'px', m = q => { const v = getComputedStyle(q).transform.match(/matrix\(([^)]+)\)/); return v ? v[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0]; }, tief = X.welt.firstElementChild, atem = m(tief), maus = m(X.wagen); let e = B.dauer; for (let i = 0; i <= 200; i++) { const t = B.dauer * i / 200; if (B.lage(t).a < .004) { e = t; break; } }
       for (let i = 0; i <= N; i++) { // je Ebene: um den Fluchtpunkt vergroessern, dazu hebt sich die Kamera
-        const o = i / N, L = B.lage(e * o), vor = B.hinten - L.z, auf = L.y - B.hoch, f = FERN / (FERN - vor), n = Math.max(.12, B.d0 - vor), k = B.d0 / n / f, r = 1 - Math.min(1, o * 1.6); W.push({ offset: o, transform: `translate(${px(vx - 1000 * s * f)},${px(vy - HOR * s * f + auf * FOC * s / (FERN - vor))}) scale(${(s * f / E).toFixed(5)})` });
+        const o = i / N, L = B.lage(e * o), vor = B.hinten - L.z, auf = L.y - B.hoch, f = FERN / (FERN - vor), n = Math.max(.08, B.d0 - vor), k = B.d0 / n / f, r = 1 - Math.min(1, o * 1.6); W.push({ offset: o, transform: `translate(${px(vx - 1000 * s * f)},${px(vy - HOR * s * f + auf * FOC * s / (FERN - vor))}) scale(${(s * f / E).toFixed(5)})` });
         C.push({ offset: o, transform: `translate(${px(maus[4] * r)},${px(maus[5] * r + auf * FOC * E * (1 / n - 1 / (FERN - vor)) / f)}) scale(${k.toFixed(5)})` }); A.push({ offset: o, opacity: L.a.toFixed(3) }); }
-      const D = { duration: e * 1000, fill: 'both', easing: 'linear' }; X.welt.classList.remove('weich'); X.wagen.style.transformOrigin = `500px ${HOR * E}px`; tief.style.animation = 'none';
-      this.flieg = [X.welt.animate(W, D), X.wagen.animate(C, D), this.e.animate(A, D), tief.animate([{ transform: `scale(${atem[0]})` }, { transform: 'none' }], { ...D, easing: 'ease-in-out' })];
+      const D = { duration: e * 1000, fill: 'both', easing: 'linear' }; X.welt.classList.remove('weich'); X.wagen.style.transformOrigin = `500px ${HOR * E}px`; tief.style.animation = 'none'; const ruht = `scale(${atem[0]})`;
+      this.flieg = [X.welt.animate(W, D), X.wagen.animate(C, D), this.e.animate(A, D), tief.animate([{ transform: ruht }, { transform: ruht }], D)];
+      if (!B.huelle) { this.e.style.background = 'none'; for (const k of ['maskImage', 'webkitMaskImage']) X.auto.style[k] = `url(${this.ort}m${this.id[1]}.webp${STAND})`; for (const k of ['maskSize', 'webkitMaskSize']) X.auto.style[k] = '100% 100%'; for (const q of [X.bild, X.film, X.gruen]) { const a = +getComputedStyle(q).opacity; this.flieg.push(q.animate([{ opacity: a }, { opacity: 0 }], { duration: B.blende * 1000, fill: 'both', easing: 'ease-in-out' })); } }
     }
+    // Das Blech mit ausgeschnittenen Scheiben schon einmal holen, damit es beim Losfahren da ist
+    maske() { const i = this.id[1]; if (this.maskeN === i) return; this.maskeN = i; const b = this.maskeB = new Image(); b.src = this.ort + 'm' + i + '.webp' + STAND; }
     // Ohne Fahrt, wenn das System ruhige Bilder will: nur ausblenden
     blende() { this.flieg = [this.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'both' })]; }
     zeit() { return this.flieg ? (this.flieg[0].currentTime || 0) / 1000 : 0; }
-    _halt() { if (!this.flieg) return; for (const a of this.flieg) a.cancel(); this.flieg = null; const X = this.x; X.wagen.style.transform = X.wagen.style.transformOrigin = X.welt.firstElementChild.style.animation = ''; }
+    _halt() { for (const a of this.flieg || []) a.cancel(); this.flieg = null; const X = this.x; X.wagen.style.transform = X.wagen.style.transformOrigin = X.welt.firstElementChild.style.animation = X.welt.firstElementChild.style.transform = this.e.style.background = X.auto.style.maskImage = X.auto.style.webkitMaskImage = ''; }
     // Die Halle steht dahinter bereit: das Tor geht auf
     async oeffnen() { this.e.classList.add('auf'); await new Promise(r => setTimeout(r, 470)); if (this.e.classList.contains('auf')) this.weg(); }
     async abblenden() { if (this.los) return; this.los = true; this.e.classList.add('los', 'dunkel'); await new Promise(r => setTimeout(r, 1150)); }
@@ -341,7 +349,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.63.2-3939a3', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.64.0-f6df9a', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
