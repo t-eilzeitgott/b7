@@ -43,6 +43,7 @@ i3-5e295378.bin
 i4-7e733638.bin
 i5-70ce0e0f.bin
 i6-8023b168.bin
+i7-c313c2ea.bin
 k1-3f42195d.bin
 k2-3df4d8de.bin
 s00-8716b6b5.bin
