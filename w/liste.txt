@@ -71,8 +71,8 @@ s21-53f8bd23.bin
 s22-f61d36c4.bin
 s23-d0da82ce.bin
 s24-a59cd7dd.bin
-s25-ea3e6fe9.bin
-s26-a6338f1e.bin
+s25-c3efc34b.bin
+s26-5238c959.bin
 s27-3991946e.bin
 s28-1d2447cf.bin
 s29-10f8dd10.bin
