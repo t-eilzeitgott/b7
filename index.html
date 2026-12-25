@@ -524,7 +524,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 // Haengt am Dokument, kein Knopf muss etwas dafuer tun. Bewegt werden nur scale, transform und opacity. Ausnehmen: data-still. Siehe docs/bedienung.md
 (function (root) {
   'use strict';
-  const D = document, still = matchMedia('(prefers-reduced-motion:reduce)'), WAS = 'button,a[href],[role=button],[role=switch],[role=radio],[role=tab]', OHNE = '.k,#bHup,#bBl,#bBr,#bSeh,[data-still],:disabled,.zu', STUMM = '#sHalle *,#bHup,#bBl,#bBr,#bSeh,#bZig,#bWipe,#bLicht,#start *';
+  const D = document, still = matchMedia('(prefers-reduced-motion:reduce)'), WAS = 'button,a[href],[role=button],[role=switch],[role=radio],[role=tab]', OHNE = '.k,#bAbl,#bHup,#bBl,#bBr,#bSeh,[data-still],:disabled,.zu', STUMM = '#sHalle *,#bAbl,#bHup,#bBl,#bBr,#bSeh,#bZig,#bWipe,#bLicht,#start *';
   const RAUS = 'cubic-bezier(.2,.8,.25,1)', FEDER = 'cubic-bezier(.3,1.9,.45,1)', kann = !!D.body.animate;
   const st = D.createElement('style'); st.textContent = `.tG{position:fixed;left:0;top:0;z-index:989;pointer-events:none;overflow:hidden;opacity:0;contain:strict}.tG i{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(closest-side,var(--tl),transparent)}.tG u{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ff4a1c;transform:scaleX(0);transform-origin:0 50%}.tG.rund u{display:none}`; D.head.appendChild(st);
   const L = []; let nr = 0; const lage = () => { if (L.length < 3) { const e = D.createElement('div'); e.className = 'tG'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><u></u>'; D.body.appendChild(e); L.push(e); return e; } const e = L[nr++ % 3]; for (const a of [e, e.firstChild, e.lastChild].flatMap(q => q.getAnimations())) a.cancel(); return e; };
@@ -631,7 +631,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   }
   const lauf = now => { if (!P.da && !alle().length) { laeuft = false; return; } requestAnimationFrame(lauf); takt(now); }, start = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(lauf); } };
   addEventListener('gamepadconnected', e => { if (!gueltig(e.gamepad)) return; bau(); start(); setTimeout(() => { if (P.da) sag(P.rad ? RADBILD + 'Lenkrad verbunden' : BILD + 'Controller verbunden', 2400); }, 60); }); addEventListener('gamepaddisconnected', () => { if (!alle().length) weg(); });
-  if (alle().length) { bau(); start(); }
+  setTimeout(() => { if (alle().length) { bau(); start(); } }, 0);      // erst, wenn das Skript ganz gelaufen ist: Meldet ein Browser das Geraet schon beim Laden, fehlten sonst taste und modus
   // Wieder Finger, Maus oder Tastatur
   const ab = e => { if (!P.aktiv || e && e.isTrusted === false || e && e.type === 'keydown' && /^(Audio|Volume|Media)/.test(e.key)) return; P.aktiv = false; document.body.classList.remove('mitpad', 'mitrad'); P.ruettel(0, 0); if (P.rad) root.RAD.still(); wachen(false); ring(); leiste(''); wo = ''; };
   for (const t of ['pointerdown', 'keydown']) addEventListener(t, ab, true); let mx = 0; addEventListener('pointermove', e => { if (P.aktiv && e.pointerType === 'mouse' && (mx += Math.abs(e.movementX) + Math.abs(e.movementY)) > 60) { mx = 0; ab(e); } }, true);
@@ -647,7 +647,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   const frisch = i => P.k[i] && !P.vor[i], klick = s => { const e = typeof s === 'string' ? $(s) : s; if (e && !e.disabled) e.click(); };
   const selbst = () => { const c = G() && G().car; return !!(c && c.vonHand && c.S && !c.S.hybrid); };
   function fahrt(now) {
-    const ruf = $('#ruf'), ruft = !!ruf && !ruf.hidden; ring(); if (ruft) leiste('ruf', [[HOCH, 'Annehmen'], [RUNTER, 'Ablehnen']]); else leiste(''); const G_ = G(), BL = G_.blinker; if (frisch(MENUE)) { klick('#bPause'); return; } if (frisch(OBEN)) klick('#bCam'); if (frisch(LINKS)) klick('#bWipe'); if (ruft) { if (frisch(HOCH)) klick('#rJa'); if (frisch(RUNTER)) klick('#rNein'); } else { if (frisch(HOCH)) { const b = $('#bLicht'); if (b && !b.hidden) klick(b); } if (frisch(RUNTER)) klick('#bZig'); } if (frisch(ZEIGEN)) { klick('#bPause'); belegung(); return; }
+    const ruf = $('#ruf'), ruft = !!ruf && !ruf.hidden; ring(); if (ruft) leiste('ruf', [[HOCH, 'Annehmen'], [RUNTER, 'Ablehnen']]); else leiste(''); const G_ = G(), BL = G_.blinker; if (frisch(MENUE)) { klick('#bPause'); return; } if (frisch(OBEN)) klick('#bCam'); if (frisch(LINKS)) klick('#bWipe'); if (ruft) { if (frisch(HOCH)) klick('#rJa'); if (frisch(RUNTER)) klick('#rNein'); } else { if (frisch(HOCH)) P.hoch = now; else if (P.hoch && !P.k[HOCH]) { P.hoch = 0; klick('#bAbl'); } else if (P.hoch && now - P.hoch > 450) { P.hoch = 0; const b = $('#bLicht'); if (b && !b.hidden) klick(b); } if (frisch(RUNTER)) klick('#bZig'); } if (frisch(ZEIGEN)) { klick('#bPause'); belegung(); return; }
     // Beide Schultertasten zusammen: Warnblinker
     const hand = !P.rad && selbst(); if (hand) { if (frisch(RB)) G_.schalten(1); if (frisch(LB)) G_.schalten(-1); if (frisch(KL)) BL.taste(1); if (frisch(KR)) BL.taste(2); return; }      // wer selbst schaltet, blinkt mit dem Kreuz
     const wi = P.rad && root.RAD.wippe; if (P.rad) root.RAD.fahrt(frisch, G_.car, sag);      // schalten die Wippen, blinken nur die eigenen Tasten
@@ -721,7 +721,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   let sagT = 0; function sag(h, ms, art) { if (!P.e) return; const m = P.e.m; m.className = art || ''; m.innerHTML = h; m.classList.add('da'); clearTimeout(sagT); sagT = setTimeout(() => m.classList.remove('da'), ms); }
 
   // Belegung: der Controller gezeichnet, was man drueckt, leuchtet auf
-  const LISTE = [[[RT], 'Gas'], [[LT], 'Bremse, im Stand zurück'], [['L'], 'Lenken'], [['R'], 'Umsehen'], [[UNTEN], 'Handbremse'], [[RECHTS], 'Blick zurück'], [[OBEN], 'Ansicht'], [[LINKS], 'Wischer'], [[LB, RB], 'Blinker, beide: Warnblinker'], [[L3], 'Hupe'], [[HOCH], 'Leselicht'], [[RUNTER], 'Zigarette'], [[MENUE], 'Pause']];
+  const LISTE = [[[RT], 'Gas'], [[LT], 'Bremse, im Stand zurück'], [['L'], 'Lenken'], [['R'], 'Umsehen'], [[UNTEN], 'Handbremse'], [[RECHTS], 'Blick zurück'], [[OBEN], 'Ansicht'], [[LINKS], 'Wischer'], [[LB, RB], 'Blinker, beide: Warnblinker'], [[L3], 'Hupe'], [[HOCH], 'Licht, halten: Leselicht'], [[RUNTER], 'Zigarette'], [[MENUE], 'Pause']];
   function belegung() {
     if (P.rad) { root.RAD.auf(); return; } if ($('#padB')) return; bau(); const ps = P.art === 'ps', N = NAMEN[P.art], b = document.createElement('div'); b.id = 'padB'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Belegung des Controllers'); const kn = (i, x, y) => `<circle class="t" data-t="${i}" cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y + (ps ? 7 : 6)}"${ps ? ' style="font-size:21px"' : ''}>${N[i]}</text>`, sl = ps ? [148, 172] : [92, 112], kr = ps ? [92, 112] : [148, 172];
     b.innerHTML = `<div><svg viewBox="0 0 400 270" aria-hidden="true"><path class="t" data-t="6" d="M72 42c2-20 14-30 30-30s26 8 26 24v6z"/><path class="t" data-t="7" d="M328 42c-2-20-14-30-30-30s-26 8-26 24v6z"/><path class="t" data-t="4" d="M62 62c12-12 34-16 74-16v16z"/><path class="t" data-t="5" d="M338 62c-12-12-34-16-74-16v16z"/><path d="M118 64h164c36 0 62 20 70 56l20 84c8 34-32 54-54 26l-32-40H114l-32 40c-22 28-62 8-54-26l20-84c8-36 34-56 70-56z" fill="#101216"/>
@@ -734,7 +734,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.98.0-30e1b1', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.99.1-5c770d', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
