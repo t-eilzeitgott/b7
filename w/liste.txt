@@ -46,6 +46,7 @@ i6-8023b168.bin
 i7-c313c2ea.bin
 k1-e7daa9a4.bin
 k2-aad684e6.bin
+k3-da398744.bin
 s00-8716b6b5.bin
 s01-41b2d386.bin
 s02-767f5eb5.bin
