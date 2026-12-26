@@ -173,12 +173,12 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
   const PLATZ = { w: 82, plak: 136, von: 160, bis: 506 };
   function stern(x, X, Y, r) { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i & 1 ? r * .42 : r; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.fill(); }
   // Schild ab (0, 0) in mm. leer: nur die Tafel, ohne Schrift. a: Deckkraft des Namens
-  function malen(x, name, leer, a = 1) {
-    x.save(); x.fillStyle = '#0a0a0a'; x.beginPath(); x.roundRect(0, 0, 520, 110, 10); x.fill(); x.fillStyle = '#f2f2ee'; x.beginPath(); x.roundRect(4, 4, 512, 102, 7); x.fill();
+  function malen(x, name, leer, a = 1, farbe = '#101010') {      // farbe: Schrift und Rand, rot fuer den Haendler (js/probefahrt.js)
+    x.save(); x.fillStyle = farbe === '#101010' ? '#0a0a0a' : farbe; x.beginPath(); x.roundRect(0, 0, 520, 110, 10); x.fill(); x.fillStyle = '#f2f2ee'; x.beginPath(); x.roundRect(4, 4, 512, 102, 7); x.fill();
     x.fillStyle = '#12337f'; x.beginPath(); x.roundRect(4, 4, 42, 102, [7, 0, 0, 7]); x.fill(); x.fillStyle = '#fc0'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; stern(x, 25 + Math.cos(a) * 13.5, 33 + Math.sin(a) * 13.5, 3.1); }
     x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#f2f2ee'; x.font = `34px ${FAM}`; x.fillText('D', 25, 92);
-    if (!leer) { x.fillStyle = '#101010'; x.font = `${G}px ${FAM}`; x.fillText('W', PLATZ.w + 8, 91); for (const [Y, r, f] of [[37, 15, '#c8472e'], [75, 17, '#b9bdc2']]) { x.fillStyle = f; x.beginPath(); x.arc(PLATZ.plak + 4, Y, r, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.arc(PLATZ.plak + 4, Y, r * .45, 0, 7); x.fill(); }
-      const [m, k] = mass(x, name); x.globalAlpha = a; x.fillStyle = '#101010'; x.translate(m, 91); x.scale(k, 1); x.fillText(name, 0, 0); }
+    if (!leer) { x.fillStyle = farbe; x.font = `${G}px ${FAM}`; x.fillText('W', PLATZ.w + 8, 91); for (const [Y, r, f] of [[37, 15, '#c8472e'], [75, 17, '#b9bdc2']]) { x.fillStyle = f; x.beginPath(); x.arc(PLATZ.plak + 4, Y, r, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.arc(PLATZ.plak + 4, Y, r * .45, 0, 7); x.fill(); }
+      const [m, k] = mass(x, name); x.globalAlpha = a; x.fillStyle = farbe; x.translate(m, 91); x.scale(k, 1); x.fillText(name, 0, 0); }
     x.restore();
   }
   // Mitte und Stauchung des Namens; ende: rechter Rand, dort steht beim Schreiben der Strich
@@ -689,6 +689,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
     ['#sEin', '.eL button,.eL [role=slider]', zu('#sEin .eZ'), null, () => { const d = frisch(RB) - frisch(LB); if (d) { const L = [...document.querySelectorAll('#sEin nav button')], i = L.findIndex(b => b.getAttribute('aria-selected') === 'true'); klick(L[(i + d + L.length) % L.length]); F = null; } }],
     ['#um', 'button', zu('#bUmX'), [['R', 'Umsehen'], [RECHTS, 'Zurück']], null],
     ['#sLohn', '#lWeiter', zu('#lWeiter'), [], null],
+    ['#sProbe', '.go', null, [], null],
     ['#sKarte', '#kLos,#kI', zu('#kZu'), [[RECHTS, 'Zurück']], null],
     ['#sOn', '#onAn', zu('#onZu'), [[RECHTS, 'Zurück']], null],
     ['#sPause', '#bRes', zu('#bRes'), [[RECHTS, 'Weiter'], [ZEIGEN, 'Belegung']], null],
@@ -758,7 +759,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.122.3-793537', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.123.0-7f347a', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
