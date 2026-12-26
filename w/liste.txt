@@ -55,8 +55,8 @@ s04-5975e5af.bin
 s05-8af2f947.bin
 s06-d4fe46cf.bin
 s07-d4624391.bin
-s08-4cb7ece2.bin
-s09-f323ea3f.bin
+s08-0fb85ee5.bin
+s09-289e1ecb.bin
 s10-978caf8f.bin
 s100-7aecf437.bin
 s101-a4c127e4.bin
@@ -119,8 +119,8 @@ s45-bcceafb2.bin
 s46-0b4f7a27.bin
 s47-8336dbf1.bin
 s48-3cd457b5.bin
-s49-1945fef3.bin
-s50-6efd5796.bin
+s49-4fa2c564.bin
+s50-6ed6c6bf.bin
 s51-6de18d4f.bin
 s52-2768ca1f.bin
 s53-58a66603.bin
@@ -135,9 +135,9 @@ s61-6521074f.bin
 s62-bc361745.bin
 s63-6082e350.bin
 s64-b0512e81.bin
-s65-fe9e2259.bin
-s66-ba9bbc7f.bin
-s67-8272cc5e.bin
+s65-5a9381d3.bin
+s66-d1421feb.bin
+s67-668c2265.bin
 s68-b32a7200.bin
 s69-0e6515fa.bin
 s70-ac71573e.bin
