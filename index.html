@@ -668,6 +668,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
     ['#start .sWahl', '[aria-pressed=true]', zu('#start .sWahl [aria-pressed=true]'), [[RECHTS, 'Zurück']], null],
     ['#start .sBlatt', '.sLos', zu('#start .sBlatt .sLos'), [[RECHTS, 'Zurück']], null],
     ['#fb', 'button', zu('#fb .fX'), [[RECHTS, 'Zurück']], null],
+    ['#alb', 'button', zu('#alb button'), [[RECHTS, 'Zurück']], null],
     ['#adm .aP', '[role=tab],button', () => dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })), [[RECHTS, 'Zurück']], null],
     ['#sEin', '.eL button,.eL [role=slider]', zu('#sEin .eZ'), null, () => { const d = frisch(RB) - frisch(LB); if (d) { const L = [...document.querySelectorAll('#sEin nav button')], i = L.findIndex(b => b.getAttribute('aria-selected') === 'true'); klick(L[(i + d + L.length) % L.length]); F = null; } }],
     ['#um', 'button', zu('#bUmX'), [['R', 'Umsehen'], [RECHTS, 'Zurück']], null],
@@ -738,7 +739,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.112.0-3b7a2f', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.113.0-c8a375', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
