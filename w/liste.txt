@@ -46,7 +46,7 @@ i4-7e733638.bin
 i5-70ce0e0f.bin
 i6-8023b168.bin
 i7-c313c2ea.bin
-k1-91e5759f.bin
+k1-3f9e5204.bin
 k2-9108e506.bin
 k3-da398744.bin
 s00-e49d832e.bin
@@ -56,7 +56,7 @@ s03-655c42b4.bin
 s04-6e21fc66.bin
 s05-6d4c3631.bin
 s06-cf676f27.bin
-s07-70aa37cb.bin
+s07-aac587b1.bin
 s08-54e07c8a.bin
 s09-761e7c9d.bin
 s10-40519e23.bin
