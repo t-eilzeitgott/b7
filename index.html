@@ -846,7 +846,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
     let q = KAL.get(g.index); if (!q || q.id !== g.id) KAL.set(g.index, q = { id: g.id, l: 0, r: 0 }); roh.fill(0); if (A[2] < -.5) q.l = 1; if (A[5] < -.5) q.r = 1; for (let i = 0; i < 6; i++) roh[i] = wert(B[i]); roh[LT] = q.l ? (A[2] + 1) / 2 : 0; roh[RT] = q.r ? (A[5] + 1) / 2 : 0; roh[ZEIGEN] = wert(B[6]); roh[MENUE] = wert(B[7]); roh[L3] = wert(B[9]); roh[R3] = wert(B[10]);
     const kx = A[6] || 0, ky = A[7] || 0; roh[KL] = kx < -.5 ? 1 : 0; roh[KR] = kx > .5 ? 1 : 0; roh[HOCH] = ky < -.5 ? 1 : 0; roh[RUNTER] = ky > .5 ? 1 : 0; return [A[0], A[1], A[3], A[4]];
   }
-  const RADNAME = /wheel|racing|driving force|\bg(?:25|27|29|920|923)\b|\bt(?:80|128|150|248|300|500|598|818)\b|\btmx\b|\bmoza\b|fanatec|simagic|simucube|cammus|asetek|\bpxn\b|046d.*(?:c24f|c26[26de7]|c268|c272|c276|c29[489ab])|vendor: (?:346e|0eb7|3416|2433)/i;
+  const RADNAME = /wheel|racing|driving force|\bg(?:25|27|29|920|923)\b|\bt(?:80|128|150|248|300|500|598|818)\b|\btmx\b|\bmoza\b|fanatec|simagic|simucube|cammus|asetek|\bpxn\b|046d.*(?:c24f|c26[026de7]|c268|c272|c276|c29[489ab])|vendor: (?:346e|0eb7|3416|2433)/i;
   const istRad = g => root.RAD ? root.RAD.kennt(g) : g.mapping !== 'standard' && RADNAME.test(g.id), gueltig = g => g && g.connected !== false && (g.buttons.length >= 8 && g.axes.length >= 2 || istRad(g) && g.axes.length > 0) && !(root.RAD ? root.RAD.neben(g) : istRad(g)), alle = () => { try { return navigator.getGamepads ? [...navigator.getGamepads()].filter(gueltig) : []; } catch (e) { return []; } };
   let letzt = -1, laeuft = false, nr = -1, wo = '';
   function takt(now) {
@@ -974,7 +974,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.145.0-cfd915', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.145.1-97ff44', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
