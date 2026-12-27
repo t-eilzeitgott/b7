@@ -393,7 +393,7 @@ s396-7ae4068f.bin
 s397-08503483.bin
 s398-154c370f.bin
 s399-65203496.bin
-s40-43ea8b96.bin
+s40-afa81951.bin
 s400-5e1f8ecc.bin
 s401-798998cd.bin
 s402-daaaf143.bin
