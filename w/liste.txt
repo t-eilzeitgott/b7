@@ -42,12 +42,15 @@ d-welt-81e8f2d2.bin
 d-zeichen-c757e9ed.bin
 h1-8f8fcc76.bin
 i1-31867d01.bin
+i10-ba2de169.bin
+i11-feef25d5.bin
 i2-30fb05c6.bin
 i3-5e295378.bin
 i4-7e733638.bin
 i5-70ce0e0f.bin
 i6-8023b168.bin
 i7-c313c2ea.bin
+i8-1fa0b566.bin
 k1-a207deb0.bin
 k2-0c2da395.bin
 k3-da398744.bin
