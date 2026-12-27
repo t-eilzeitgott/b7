@@ -52,6 +52,7 @@ k1-a207deb0.bin
 k2-0c2da395.bin
 k3-da398744.bin
 k4-ac6d8667.bin
+k5-a48c2651.bin
 s00-9a6c583d.bin
 s01-facbc1af.bin
 s02-7ca073d7.bin
