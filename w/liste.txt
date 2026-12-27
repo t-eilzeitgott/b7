@@ -38,7 +38,7 @@ d-verkehr-9138795a.bin
 d-wagen-213686ed.bin
 d-wagenJ-7f42125e.bin
 d-wegweiser-e73a6383.bin
-d-welt-92bbc6c4.bin
+d-welt-14dd7da8.bin
 d-zeichen-c757e9ed.bin
 h1-8f8fcc76.bin
 i1-31867d01.bin
@@ -60,9 +60,9 @@ s04-4ad4b9d3.bin
 s05-bd9883d5.bin
 s06-03589af0.bin
 s07-e78d9968.bin
-s08-276c7ceb.bin
-s09-b57d5e00.bin
-s10-90ec310d.bin
+s08-617e2a81.bin
+s09-f5024f08.bin
+s10-5e7916d7.bin
 s100-cd9b433c.bin
 s101-1c97f33f.bin
 s102-87de808b.bin
@@ -73,7 +73,7 @@ s106-c8a51df2.bin
 s107-e8727e1d.bin
 s108-1079e3ec.bin
 s109-91ec0d00.bin
-s11-3db1d839.bin
+s11-984e942a.bin
 s110-7ccad95e.bin
 s111-f8ccff11.bin
 s112-b832319c.bin
