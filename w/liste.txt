@@ -58,8 +58,8 @@ s02-7ca073d7.bin
 s03-f59f941c.bin
 s04-4ad4b9d3.bin
 s05-bd9883d5.bin
-s06-03589af0.bin
-s07-e78d9968.bin
+s06-c01820a6.bin
+s07-c6f497f3.bin
 s08-617e2a81.bin
 s09-f5024f08.bin
 s10-5e7916d7.bin
