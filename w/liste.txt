@@ -57,7 +57,7 @@ s03-a2422f2f.bin
 s04-4ad4b9d3.bin
 s05-6499c0b2.bin
 s06-03589af0.bin
-s07-b95a3356.bin
+s07-b9d56606.bin
 s08-276c7ceb.bin
 s09-db996621.bin
 s10-90ec310d.bin
