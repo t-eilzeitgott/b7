@@ -2,4 +2,4 @@
 
 Closed Alpha. Rein geht es nur mit Code: https://b7.talfahrt.dev
 
-Stand: v0.191.2
+Stand: v0.192.1
