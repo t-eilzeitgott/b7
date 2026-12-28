@@ -68,6 +68,7 @@ k4-de854c07.bin
 k41-c7522a21.bin
 k42-2b832d94.bin
 k5-1f993ecd.bin
+k6-19e9bf61.bin
 s00-9a6c583d.bin
 s01-facbc1af.bin
 s02-7ca073d7.bin
