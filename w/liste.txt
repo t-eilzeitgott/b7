@@ -432,7 +432,7 @@ s416-ba66396b.bin
 s417-bec94ae2.bin
 s418-898f911f.bin
 s419-f522c71d.bin
-s42-af4102df.bin
+s42-41e06dec.bin
 s420-754308da.bin
 s421-6e47a7fc.bin
 s422-82544242.bin
