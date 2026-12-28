@@ -525,8 +525,8 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     async ein() { if (!V.geht || V.an) return V.an; if (navigator.userActivation && !navigator.userActivation.isActive) return false;      // ein Controller zaehlt nicht als Beruehrung
       const w0 = innerHeight; let ok = false; try { const p = rein.call(W, { navigationUI: 'hide' }); await Promise.race([Promise.resolve(p).then(() => { ok = true; }), new Promise(r => setTimeout(r, 900))]); } catch (e) { ok = false; } if (!ok && !V.an) { V.geht = false; merk.leg('keinvoll', '1'); for (const f of V.h) f(); return false; } for (let i = 0; i < 12 && innerHeight === w0; i++) await new Promise(r => setTimeout(r, 40)); return true; },
     aus() { V.nein = true; const f = document.exitFullscreen || document.webkitExitFullscreen; if (V.an && f) try { const p = f.call(document); if (p && p.catch) p.catch(() => { }); } catch (e) { /* egal */ } },
-    // Knopf in der Pause: umschalten, wo es geht, sonst die App anbieten
-    druck() { if (V.geht) { if (V.an) V.aus(); else { V.nein = false; V.ein().then(ok => { if (!ok && root.INST && root.INST.da) root.INST.auf(); }); } } else if (root.INST) root.INST.auf(); }, get da() { return !APP && (V.geht || !!(root.INST && root.INST.da)); } };
+    // Knopf in der Pause: umschalten. Klappt es doch nicht, die App anbieten; „Als App“ steht auf Telefon und Tablet daneben (Feedback 191)
+    druck() { if (V.geht) { if (V.an) V.aus(); else { V.nein = false; V.ein().then(ok => { if (!ok && root.INST && root.INST.da) root.INST.auf(); }); } } else if (root.INST) root.INST.auf(); }, get da() { return !APP && V.geht; } };
   for (const t of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(t, () => { if (!V.an) V.nein = true; for (const f of V.h) f(); });      // wer es selbst verlaesst, wird nicht wieder hineingezogen
   root.VOLL = V;
 
@@ -976,7 +976,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.175.1-a167bb', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.175.2-99a3fd', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
