@@ -64,7 +64,7 @@ i9-75027755.bin
 k1-e6a1b718.bin
 k2-0c2da395.bin
 k3-da398744.bin
-k4-1a7f59bc.bin
+k4-de854c07.bin
 k41-c7522a21.bin
 k42-2b832d94.bin
 k5-1f993ecd.bin
