@@ -667,11 +667,11 @@ s84-2d96cb3f.bin
 s85-c4754722.bin
 s86-47ba42d9.bin
 s87-07555d94.bin
-s88-92847d78.bin
-s89-c4335a50.bin
+s88-55617034.bin
+s89-349268a4.bin
 s90-06332717.bin
-s91-47074feb.bin
-s92-e9943080.bin
+s91-3722a656.bin
+s92-0afb90af.bin
 s93-4af44b28.bin
 s94-e59025ea.bin
 s95-b16224e7.bin
