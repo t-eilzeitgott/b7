@@ -818,8 +818,8 @@ s719-d4bb69a7.bin
 s72-b1b9e2ab.bin
 s720-5abd6b36.bin
 s721-27fc1e69.bin
-s722-32904e22.bin
-s723-ca5750f8.bin
+s722-3b6e1c52.bin
+s723-46140458.bin
 s724-05575a8e.bin
 s725-7934aa0f.bin
 s726-c89c5c1e.bin
