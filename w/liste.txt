@@ -112,7 +112,7 @@ s02-1e88a40f.bin
 s03-02385b3f.bin
 s04-e1fa6b25.bin
 s05-612a4f73.bin
-s06-e20c2dc4.bin
+s06-6654a18c.bin
 s07-cf43dc59.bin
 s08-b78c39e4.bin
 s09-315f9d2b.bin
@@ -801,8 +801,8 @@ s719-752e23dc.bin
 s72-b1b9e2ab.bin
 s720-4bad33eb.bin
 s721-1144425d.bin
-s722-86dfa698.bin
-s723-91ef5d30.bin
+s722-93cc0d06.bin
+s723-9cf179ae.bin
 s724-3a12eca2.bin
 s725-7934aa0f.bin
 s726-f8ae2873.bin
