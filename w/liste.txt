@@ -133,7 +133,7 @@ s06-4cd0d12e.bin
 s07-6691a6a9.bin
 s08-80954015.bin
 s09-b270feb8.bin
-s10-39f17a17.bin
+s10-2e8e7518.bin
 s100-f50147ab.bin
 s101-b0749b5d.bin
 s102-de81a128.bin
