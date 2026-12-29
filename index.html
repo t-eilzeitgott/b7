@@ -868,11 +868,11 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   // [Kennung, Name, Gruppe, dauernd]. dauernd: wirkt, solange man drueckt
   const AUFGABEN = [['gas', 'Gas', 0, 1], ['bremse', 'Bremse', 0, 1], ['hand', 'Handbremse', 0, 1], ['links', 'Links lenken', 0, 1], ['rechts', 'Rechts lenken', 0, 1], ['hoch', 'Hochschalten', 0], ['runter', 'Runterschalten', 0], ['getriebe', 'Automatik an und aus', 0], ['fest', 'Zurücksetzen', 0],
     ['ansicht', 'Ansicht', 1], ['hinten', 'Blick zurück', 1, 1], ['schauL', 'Nach links schauen', 1, 1], ['schauR', 'Nach rechts schauen', 1, 1], ['karte', 'Karte', 1],
-    ['high', 'High Five', 2], ['danke', 'Danke', 2], ['stark', 'Stark', 2], ['haha', 'Haha', 2], ['duell', 'Zum Rennen fordern', 2], ['gruss', 'Gruß wählen', 2],
+    ['high', 'High Five', 2], ['danke', 'Danke', 2], ['stark', 'Stark', 2], ['haha', 'Haha', 2], ['duell', 'Zum Rennen fordern', 2], ['gruss', 'Gruß wählen', 2], ['reden', 'Reden (halten)', 2, 1],
     ['hupe', 'Hupe', 3, 1], ['blinkL', 'Blinker links', 3], ['blinkR', 'Blinker rechts', 3], ['warn', 'Warnblinker', 3], ['licht', 'Licht, Fernlicht, aus', 3], ['fern', 'Lichthupe', 3, 1],
     ['wischer', 'Wischer', 4], ['geb', 'Gebläse', 4], ['fenster', 'Fenster auf und zu', 4], ['motor', 'Motor an und aus', 4], ['lese', 'Leselicht', 4], ['musik', 'Musik', 4], ['zig', 'Zigarette', 4], ['trinken', 'Trinken', 4], ['knall', 'Auspuff knallt, sonst Blick zurück', 4, 1],
     ['pause', 'Pause', 5], ['tasten', 'Belegung', 5], ['nichts', 'Nichts', 5]], GRUPPEN = ['Fahren', 'Umsehen', 'Grüße', 'Signale', 'Im Auto', 'Menü'], TU = Object.fromEntries(AUFGABEN.map(q => [q[0], q])), T_ = {};
-  const WERK = { [RT]: 'gas', [LT]: 'bremse', [UNTEN]: 'hand', [RECHTS]: 'hinten', [LINKS]: 'wischer', ['h' + LINKS]: 'geb', [OBEN]: 'ansicht', [LB]: 'blinkL', [RB]: 'blinkR', [L3]: 'hupe', [R3]: 'knall', [HOCH]: 'licht', ['h' + HOCH]: 'lese', [RUNTER]: 'zig', ['h' + RUNTER]: 'gruss', [KL]: 'blinkL', [KR]: 'blinkR', [MENUE]: 'pause', [ZEIGEN]: 'tasten' }, PLAETZE = [RT, LT, UNTEN, RECHTS, LINKS, OBEN, LB, RB, L3, R3, HOCH, RUNTER, KL, KR, MENUE, ZEIGEN];
+  const WERK = { [RT]: 'gas', [LT]: 'bremse', [UNTEN]: 'hand', [RECHTS]: 'hinten', [LINKS]: 'wischer', ['h' + LINKS]: 'geb', [OBEN]: 'ansicht', ['h' + OBEN]: 'reden', [LB]: 'blinkL', [RB]: 'blinkR', [L3]: 'hupe', [R3]: 'knall', [HOCH]: 'licht', ['h' + HOCH]: 'lese', [RUNTER]: 'zig', ['h' + RUNTER]: 'gruss', [KL]: 'blinkL', [KR]: 'blinkR', [MENUE]: 'pause', [ZEIGEN]: 'tasten' }, PLAETZE = [RT, LT, UNTEN, RECHTS, LINKS, OBEN, LB, RB, L3, R3, HOCH, RUNTER, KL, KR, MENUE, ZEIGEN];
   let M = {}; try { const g = JSON.parse(hol('padtasten') || '{}'); if (g && typeof g === 'object') for (const k in g) if (k === 'tausch' ? g[k] === 1 : k === 'ja' || k === 'nein' ? PLAETZE.includes(g[k]) : PLAETZE.includes(+k.replace('h', '')) && TU[g[k]]) M[k] = g[k]; } catch (e) { M = {}; }
   // Was tut dieser Platz? Wer selbst schaltet, hat ab Werk die Gaenge auf den Schultertasten
   const was = k => M[k] || (selbst() && (+k === LB || +k === RB) ? +k === LB ? 'runter' : 'hoch' : WERK[k]) || 'nichts', wo_ = t => { const k = PLAETZE.find(i => was(i) === t); return k === undefined ? -1 : k; }, JA = () => M.ja === undefined ? HOCH : M.ja, NEIN = () => M.nein === undefined ? RUNTER : M.nein;
@@ -958,11 +958,11 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   // Frisch gedrueckt, was diese Aufgabe traegt
   const tipp = t => PLAETZE.some(i => frisch(i) && was(i) === t);
   // Aufgaben, die nur gerade Sinn haben: Halten wartet sonst umsonst
-  const geht = (t, gr) => t === 'geb' ? !$('#bGeb').hidden : t === 'gruss' ? !!(gr && gr.da) : t === 'lese' ? !!$('#bLicht') && !$('#bLicht').hidden : t !== 'nichts';
+  const geht = (t, gr) => t === 'geb' ? !$('#bGeb').hidden : t === 'gruss' ? !!(gr && gr.da) : t === 'lese' ? !!$('#bLicht') && !$('#bLicht').hidden : t === 'reden' ? !!(root.ONL && root.ONL.st && root.ONL.st.bereit) : t !== 'nichts';
   // Was wirkt, solange man drueckt. Liegt es auf Halten, erst nach 0,45 s
   function dauer(an, now) {
-    const da = {}; if (an) for (const i of PLAETZE) if (P.k[i]) { const t = was(i), h = was('h' + i); if (TU[t][3]) da[t] = 1; if (TU[h][3] && now - P.seit[i] > 450) da[h] = 1; } const G_ = G(), H = G_ && G_.hebel, kn = G_ && G_.knall;
-    for (const [t, f, l] of [['fern', () => H && H.fernAb(), () => H && H.fernLos()], ['schauL', () => H && H.tasten.add(-1), () => H && H.tasten.delete(-1)], ['schauR', () => H && H.tasten.add(1), () => H && H.tasten.delete(1)], ['knall', () => kn && kn.geht && kn.zuend(), () => kn && kn.geht && kn.los()]]) if (!!da[t] !== !!T_[t]) (da[t] ? f : l)();
+    const da = {}; if (an) for (const i of PLAETZE) if (P.k[i]) { const t = was(i), h = was('h' + i); if (TU[t][3]) da[t] = 1; if (TU[h][3] && now - P.seit[i] > 450 && geht(h)) da[h] = 1; } const G_ = G(), H = G_ && G_.hebel, kn = G_ && G_.knall;
+    const st = root.ONL && root.ONL.st; for (const [t, f, l] of [['reden', () => st && st.an(), () => st && st.los()], ['fern', () => H && H.fernAb(), () => H && H.fernLos()], ['schauL', () => H && H.tasten.add(-1), () => H && H.tasten.delete(-1)], ['schauR', () => H && H.tasten.add(1), () => H && H.tasten.delete(1)], ['knall', () => kn && kn.geht && kn.zuend(), () => kn && kn.geht && kn.los()]]) if (!!da[t] !== !!T_[t]) (da[t] ? f : l)();
     for (const q of AUFGABEN) if (q[3]) T_[q[0]] = da[q[0]];
   }
   const GRUSS = { high: 1, danke: 2, stark: 3, haha: 4, duell: 5 };
@@ -997,6 +997,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   const sicht = e => !!e && !e.hidden && e.getClientRects().length > 0, zu = s => () => klick(s);
   // [Ebene, erster Knopf, zurueck, Leiste, Tasten, links unten?]. Jedes Blatt gehoert hierher, auch wegen Zurueck im Browser (schrittZu in js/main.js), oben liegende zuerst. Fehlt eins, haelt tools/pruef/namen.mjs den Bau an, tools/pruef/zurueck.js tippt jedes durch
   const EBENEN = [
+    ['#stF', '.go', zu('#stF .ne'), [[RECHTS, 'Zurück']], null],
     ['#eW', '.g button', zu('#eW .zu'), [[RECHTS, 'Zurück']], null],
     ['#radB', '.rK.aus,.rUe,.rO', () => root.RAD.zurueck(), [], null],
     ['#padW', '.pX[aria-pressed=true],.pX', zu('#padW .pZz'), [[RECHTS, 'Zurück']], () => { if (frisch(LB) || frisch(RB)) klick('#padW .pH [aria-selected=false]'); }],
@@ -1032,7 +1033,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
     ['#sHalle', '#hGo', () => { if (!$('#sHalle').classList.contains('erst')) klick('#hZu'); }, [['R', 'Drehen'], [RT, 'Gas'], [LINKS, 'Motor'], [LB, ''], [RB, 'Auto']], halle],
     ['#start', '.sLos', null, [], null, true], ['#sStart', '#bGo', null, [], null]
   ];
-  let F = null, E = null, wdh = 0, wdhT = 0; const merke = new Map(), modus = () => { const m = G() ? G().mode : ''; return m === 'drive' && !EBENEN.some(q => (q[0] === '#padB' || q[0] === '#padW' || q[0] === '#radB' || q[0] === '#inst' || q[0] === '#kto' || q[0] === '#fb') && sicht($(q[0]))) ? 'drive' : m === 'drohne' && !sicht($('#adm .aP')) ? 'drohne' : 'menue'; };
+  let F = null, E = null, wdh = 0, wdhT = 0; const merke = new Map(), modus = () => { const m = G() ? G().mode : ''; return m === 'drive' && !EBENEN.some(q => (q[0] === '#padB' || q[0] === '#padW' || q[0] === '#stF' || q[0] === '#radB' || q[0] === '#inst' || q[0] === '#kto' || q[0] === '#fb') && sicht($(q[0]))) ? 'drive' : m === 'drohne' && !sicht($('#adm .aP')) ? 'drohne' : 'menue'; };
   const nah = () => { for (const q of EBENEN) { const e = $(q[0]); if (sicht(e) && !(q[0] === '#start' && e.classList.contains('los')) && !(q[0] === '#sHalle' && (e.classList.contains('zu') || e.classList.contains('laedt')))) return [q, e]; } return null; };
   const nimmt = e => { if (e.disabled || e.tabIndex === -1 && e.tagName === 'INPUT' || e.id === 'bVoll' && root.VOLL && !root.VOLL.an && !(navigator.userActivation && navigator.userActivation.isActive)) return false; const r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.pointerEvents !== 'none' && +c.opacity > .05; };
   const ziele = e => [...e.querySelectorAll('button,a[href],input:not([type=hidden]),textarea,[role=slider]'), ...(e.id === 'start' ? [$('#bInst')] : [])].filter(q => q && sicht(q) && nimmt(q));
@@ -1097,7 +1098,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.269.1-71023f', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.270.0-92768e', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };

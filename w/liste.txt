@@ -931,4 +931,4 @@ t4-eabe7169.bin
 t6-e52332c5.bin
 t7-3980d2fd.bin
 t8-c397b672.bin
-z1-19fd42e8.bin
+z1-7d4a420c.bin
