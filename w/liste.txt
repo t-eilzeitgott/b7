@@ -881,7 +881,7 @@ s776-8af33931.bin
 s777-aed85f0f.bin
 s778-ee13c2f3.bin
 s779-7d4b4a62.bin
-s78-5c10a443.bin
+s78-babbe9e2.bin
 s79-4eb46456.bin
 s80-79b7efed.bin
 s81-a829d37c.bin
