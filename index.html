@@ -856,7 +856,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
       stark = clamp(stark * P.kraft, 0, 1); leicht = clamp(leicht * P.kraft, 0, 1); const g = P.pad, m = g && g.vibrationActuator; if (!m) return; if (stark + leicht < .04) { if (P.ruettelt) { P.ruettelt = false; try { const q = m.reset && m.reset(); if (q && q.catch) q.catch(() => { }); } catch (e) { /* egal */ } } return; } P.ruettelt = true;
       try { const q = m.playEffect ? m.playEffect('dual-rumble', { startDelay: 0, duration: ms || 150, strongMagnitude: stark, weakMagnitude: leicht }) : m.pulse && m.pulse(Math.max(stark, leicht), ms || 150); if (q && q.catch) q.catch(() => { }); } catch (e) { /* kann es nicht */ }
     },
-    takt, belegung, zeichen, bild: () => bild(), taste: t => taste(t), lernt: false, werk: g => werk(g), eigen(g, m) { if (m) EIG[kenn(g)] = m; else delete EIG[kenn(g)]; leg('pads', JSON.stringify(EIG)); KAL.clear(); }, sperre: false, will: -1, lass() { ab(); }, wach() {      // sperre: Der Spieler hat Daumen oder Tasten gewaehlt, das Lenkrad drueckt sich nicht mehr vor. will: dieses Geraet nehmen
+    takt, belegung, zeichen, bild: () => bild(), taste: t => taste(t), lernt: false, werk: g => werk(g), eigen(g, m) { if (m) EIG[kenn(g)] = m; else delete EIG[kenn(g)]; leg('pads', JSON.stringify(EIG)); KAL.clear(); }, sperre: false, will: -1, lass() { ab(); }, ebene() { const e = nah(); return e ? [e[0][0], e[0][2]] : null; }, wach() {      // sperre: Der Spieler hat Daumen oder Tasten gewaehlt, das Lenkrad drueckt sich nicht mehr vor. will: dieses Geraet nehmen
       P.aktiv && an(); }, neu() { if (alle().length) { bau(); start(); } }
   };
   root.PAD = P;
@@ -924,6 +924,9 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
     ['#inst', '.iJ,.iG,.iF,.iZ', () => klick($('#inst .iN') || $('#inst .iZ')), [[RECHTS, 'Zurück']], null],
     ['#bw2', '.li button,.zu', zu('#bw2 .zu'), [[RECHTS, 'Zurück']], null],
     ['#bz', '.go', zu('#bz .zu'), [], null],
+    ['#bw', '.go', zu('#bw .kopf button'), [[RECHTS, 'Zurück']], null],
+    ['#be', '.go', zu('#be .zw'), [], null],
+    ['#bf .p', 'button', zu('#bf .p button'), [[RECHTS, 'Weiter']], null],
     ['#kaf', 'a', zu('#kaf .kX'), [[RECHTS, 'Zurück']], null],
     ['#start .sWahl', '[aria-pressed=true]', zu('#start .sWahl [aria-pressed=true]'), [[RECHTS, 'Zurück']], null],
     ['#start .sBlatt', '.sLos', zu('#start .sBlatt .sLos'), [[RECHTS, 'Zurück']], null],
@@ -1007,7 +1010,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.231.0-284f57', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.231.1-b3aaa1', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
