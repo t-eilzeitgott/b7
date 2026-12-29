@@ -247,7 +247,7 @@ s206-da950bf3.bin
 s207-93f0077a.bin
 s208-b2d19ac9.bin
 s209-bec0d845.bin
-s21-c6d21a76.bin
+s21-4e14771f.bin
 s210-c3e4dc23.bin
 s211-9915d8e1.bin
 s212-2263f5b6.bin
