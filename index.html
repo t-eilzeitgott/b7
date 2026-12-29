@@ -110,7 +110,7 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
 
   // --- Eingang, Startseite, Installieren ---
   Sprache.dazu([
-    ['Losfahren', 'Drive', 'Yola çık', 'انطلق'], ['Autohaus', 'Showroom', 'Galeri', 'المعرض'], ['Zum Autohaus', 'To the showroom', 'Galeriye git', 'إلى المعرض'], ['Name eingeben', 'Enter name', 'İsmini yaz', 'اكتب اسمك'], ['Fertig', 'Done', 'Tamam', 'تم'], ['Gleich geht’s los', 'Almost there', 'Az kaldı', 'لحظات وننطلق'],
+    ['Am Döppersberg starten', 'Start at Döppersberg', 'Döppersberg’den başla', 'ابدأ من دوبرسبرغ'], ['Losfahren', 'Drive', 'Yola çık', 'انطلق'], ['Autohaus', 'Showroom', 'Galeri', 'المعرض'], ['Zum Autohaus', 'To the showroom', 'Galeriye git', 'إلى المعرض'], ['Name eingeben', 'Enter name', 'İsmini yaz', 'اكتب اسمك'], ['Fertig', 'Done', 'Tamam', 'تم'], ['Gleich geht’s los', 'Almost there', 'Az kaldı', 'لحظات وننطلق'],
     ['Du brauchst ein Auto', 'You need a car', 'Bir araba lazım', 'تحتاج إلى سيارة'], ['Das Autohaus öffnet', 'The showroom is opening', 'Galeri açılıyor', 'المعرض يفتح أبوابه'], ['Schließen', 'Close', 'Kapat', 'إغلاق'], ['Quellen', 'Credits', 'Kaynaklar', 'المصادر'], ['Datenschutz', 'Privacy', 'Gizlilik', 'الخصوصية'], ['Impressum', 'Legal notice', 'Künye', 'بيانات الناشر'], ['Sprache', 'Language', 'Dil', 'اللغة'],
     ['Unterstütze die Entwicklung', 'Support development', 'Geliştirmeyi destekle', 'ادعم التطوير'], ['Alles wird reinvestiert und beschleunigt die Entwicklung.', 'Everything is reinvested and speeds up development.', 'Hepsi oyuna geri yatırılır ve geliştirmeyi hızlandırır.', 'يُعاد استثمار كل شيء ويُسرّع التطوير.'], ['Ko-fi lädt', 'Loading Ko-fi', 'Ko-fi yükleniyor', 'جارٍ تحميل Ko-fi'], ['Auf ko-fi.com öffnen', 'Open on ko-fi.com', 'ko-fi.com’da aç', 'فتح على ko-fi.com'], ['Das dauert gerade. Unten geht es direkt zu Ko-fi.', 'This is taking a while. The button below goes straight to Ko-fi.', 'Biraz sürüyor. Alttaki düğme doğrudan Ko-fi’ye götürür.', 'يستغرق الأمر وقتًا. الزر أدناه يأخذك مباشرة إلى Ko-fi.'],
     ['DEIN NAME', 'YOUR NAME', 'ADINI YAZ', 'YOUR NAME'], ['Dein Name', 'Your name', 'Adın', 'اسمك'], ['Deinen Namen eingeben', 'Enter your name', 'Adını yaz', 'اكتب اسمك'], ['Nur lateinische Buchstaben.', 'Latin letters only.', 'Yalnızca Latin harfleri.', 'أحرف لاتينية فقط، مثل ABC.'],
@@ -475,7 +475,9 @@ html,body{height:100%;margin:0;background:#0b0814;overflow:hidden;overscroll-beh
     // Das Blech mit ausgeschnittenen Scheiben schon einmal holen, damit es beim Losfahren da ist
     maske() { const i = this.id[1]; if (this.maskeN === i) return; this.maskeN = i; const b = this.maskeB = new Image(); b.src = this.ort + 'm' + i + '.webp' + STAND; }
     // Ohne Fahrt, wenn das System ruhige Bilder will: nur ausblenden
-    blende() { this.flieg = [this.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'both' })]; }
+    blende(ms = 450) { this.flieg = [this.e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'both', easing: ms > 450 ? 'ease-in-out' : 'linear' })]; }
+    // Leise Zeile unter den Tasten, oder keine
+    leise(text, f) { const X = this.x; if (this.art !== 'bereit') return; this.bei = { ...this.bei, leise: f }; X.leise.hidden = !f; if (f) X.leise.textContent = text; }
     zeit() { return this.flieg ? (this.flieg[0].currentTime || 0) / 1000 : 0; }
     _halt() { for (const a of this.flieg || []) a.cancel(); this.flieg = null; const X = this.x; X.wagen.style.transform = X.wagen.style.transformOrigin = X.welt.firstElementChild.style.animation = X.welt.firstElementChild.style.transform = this.e.style.background = X.auto.style.maskImage = X.auto.style.webkitMaskImage = ''; }
     // Am Rechner zeichnet das Spiel dieselbe Stelle live (LIVE in js/main.js): Film und Standbild blenden aus. Beim Schreiben aufs Schild kommen sie wieder, denn dafuer faehrt das Bild heran
@@ -1033,7 +1035,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.263.0-c00b27', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.264.0-e3d8cc', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
