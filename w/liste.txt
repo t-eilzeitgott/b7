@@ -106,7 +106,7 @@ m6-059f20e1.bin
 m7-24facf1e.bin
 m8-8ac1a00d.bin
 m9-9bf6958d.bin
-s00-7bf6d77e.bin
+s00-860e2452.bin
 s01-6491e692.bin
 s02-1e88a40f.bin
 s03-02385b3f.bin
@@ -782,7 +782,7 @@ s701-0682e26e.bin
 s702-6b21ad3f.bin
 s703-2e9b1b79.bin
 s704-40d0442d.bin
-s705-d5b45e8d.bin
+s705-2304e638.bin
 s706-4a3c6838.bin
 s707-a5e3cfcc.bin
 s708-c0baa0fd.bin
