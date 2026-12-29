@@ -1033,7 +1033,7 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
 <script>
 (function () {
   'use strict';
-  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.258.1-f0a84b', warte = ms => new Promise(r => setTimeout(r, ms));
+  const API = 'https://qmoghnprfxbbhmrguwnu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_jIYZjRwUwh3ydH_boJu-aQ_Gu3rwH9c', VER = '0.258.2-d6b4e9', warte = ms => new Promise(r => setTimeout(r, ms));
   // Vom Startbildschirm des iPhones aus fehlt der Seite unten die Hoehe der Statusleiste, siehe hoehe() in js/main.js
   const fuss = () => { const w = innerWidth, h = innerHeight, k = Math.min(screen.width, screen.height), g = Math.max(screen.width, screen.height), H = w > h ? k : g; document.documentElement.style.setProperty('--fuss', (navigator.standalone && w === (w > h ? g : k) && H - h > 8 && H - h < 90 ? H - h : 0) + 'px'); }; fuss(); addEventListener('resize', fuss);
   const lager = { get(k) { try { return localStorage.getItem('b7.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('b7.' + k, v); } catch (e) { /* geht auch ohne */ } }, del(k) { try { localStorage.removeItem('b7.' + k); } catch (e) { /* egal */ } } };
@@ -1158,7 +1158,8 @@ html[lang=ar] #padB li{text-align:left}@media (max-aspect-ratio:1/1){#padB>div{g
   const zeigOffen = () => START.zustand('offen', { satz: 'Public Alpha<small>Beim Spielen messen wir, wie flüssig es auf deinem Gerät läuft.</small>', rein: einlass, leiseText: 'Ich habe schon ein Konto', leise: () => KONTO.auf('rein') });
   // Die Seite laedt sich selbst neu, manchmal mitten im Laden: Das Spiel faengt nach 0,6 s an, die Antwort auf stand.txt kommt auf dem Handy oft spaeter. Safari bricht dann sofort alle angefangenen Bilder ab. Bis v0.126.3 galt das als Ladefehler („Bild fehlt“),
   // fuer einen Augenblick stand da „Das ging schief“, und die neue Fassung hielt es fuer einen Absturz und startete groeber: 20 iPhones in 28 Stunden (docs/fehler.md). GEHT: Was ab jetzt scheitert, zaehlt nicht mehr. Kommt die neue Seite doch nicht, steht der Hinweis nach 9 s da
-  const geht = f => { window.GEHT = true; if (window.Knapp && Knapp.geht) Knapp.geht(); f(); };
+  // vorab (js/knapp.js): Lief hier schon das Spiel, gibt das iPhone erst seinen Speicher her, danach kommt die neue Seite. Ohne Spiel geht es sofort weiter
+  const geht = f => { window.GEHT = true; if (window.Knapp && Knapp.geht) Knapp.geht(); if (window.Knapp && Knapp.schwer) Knapp.vorab().then(f, f); else f(); };
   // Die Seite selbst darf bis zu zehn Minuten im Zwischenspeicher des Browsers liegen. Gibt es schon eine neuere Fassung, gleich dorthin (je Fassung nur einmal)
   // Offen gelassene Seiten: Wer die Startseite am Abend offen laesst und am naechsten Tag losfaehrt, faehrt mit der alten Karte, und deren Teile gibt es dann nicht mehr (A46 hinter Oberbarmen, 28.12.2026, docs/fehler.md). Darum sieht die Startseite
   // nach, sobald zwanzig Minuten vergangen sind und gerade niemand tippt, auch gleich nach dem Aufwachen des Rechners. Unterwegs, in der Pause und im Autohaus nie
