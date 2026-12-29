@@ -88,6 +88,7 @@ k5_10-e35e0d83.bin
 k6-330b8c0a.bin
 k7-761b776e.bin
 k8-da90b1f3.bin
+k9-870af801.bin
 m0-146d9590.bin
 m1-95df7fcb.bin
 m10-cd94e8e4.bin
@@ -833,6 +834,7 @@ s97-83133799.bin
 s98-b6910ed6.bin
 s99-b5303795.bin
 t1-2e152319.bin
+t18-ccfb678a.bin
 t2-60712406.bin
 t3-d2c9a504.bin
 t4-eabe7169.bin
