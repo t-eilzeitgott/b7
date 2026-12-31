@@ -11,7 +11,7 @@ a18-9c62c788.bin
 a19-3b495d47.bin
 a2-f97546c3.bin
 a20-4763b2eb.bin
-a21-5ea25ea1.bin
+a21-39c03511.bin
 a3-0b86c7fb.bin
 a4-5ddd4461.bin
 a5-61d096e0.bin
