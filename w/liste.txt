@@ -11,6 +11,7 @@ a18-9c62c788.bin
 a19-3b495d47.bin
 a2-f97546c3.bin
 a20-4763b2eb.bin
+a21-5ea25ea1.bin
 a3-0b86c7fb.bin
 a4-5ddd4461.bin
 a5-61d096e0.bin
@@ -65,6 +66,7 @@ i18-f73ce743.bin
 i19-8065ae4f.bin
 i2-30fb05c6.bin
 i20-f1a459b3.bin
+i21-e7dc11fc.bin
 i3-5e295378.bin
 i4-7e733638.bin
 i5-70ce0e0f.bin
@@ -76,7 +78,7 @@ ib-52d3fa60.bin
 ig-f81af32b.bin
 k1-0ee01320.bin
 k2-0c2da395.bin
-k3-da398744.bin
+k3-049d86a3.bin
 k4-de854c07.bin
 k41-c7522a21.bin
 k42-2b832d94.bin
