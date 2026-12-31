@@ -84,6 +84,7 @@ k3-049d86a3.bin
 k4-de854c07.bin
 k41-c7522a21.bin
 k42-2b832d94.bin
+k43-bbd7bf5c.bin
 k5-8e76b310.bin
 k5_00-89b76bfa.bin
 k5_01-2875c572.bin
