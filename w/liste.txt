@@ -136,7 +136,7 @@ s06-7ecdc1b7.bin
 s07-6691a6a9.bin
 s08-80954015.bin
 s09-823e56b3.bin
-s10-ab174361.bin
+s10-b96777d1.bin
 s100-98975517.bin
 s101-773097ea.bin
 s102-0968df5d.bin
