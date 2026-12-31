@@ -177,7 +177,7 @@ s130-7e6dbf9b.bin
 s131-995ed600.bin
 s132-91c95be1.bin
 s133-ff72046a.bin
-s134-560ee938.bin
+s134-cc28ec4c.bin
 s135-4455d66a.bin
 s136-2eec4931.bin
 s137-fc02e647.bin
