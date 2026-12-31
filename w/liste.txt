@@ -835,7 +835,7 @@ s729-caa65b45.bin
 s73-481e8174.bin
 s730-564893cb.bin
 s731-bf49b3d1.bin
-s732-8883e7c6.bin
+s732-4f24a42c.bin
 s733-92877ef0.bin
 s734-b301139e.bin
 s735-1feae56c.bin
