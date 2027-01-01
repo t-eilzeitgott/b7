@@ -8,7 +8,7 @@ a15-fd7cd3bc.bin
 a16-abf3dd7f.bin
 a17-ed667110.bin
 a18-9c62c788.bin
-a19-3b495d47.bin
+a19-c57a8633.bin
 a2-f97546c3.bin
 a20-4763b2eb.bin
 a21-39c03511.bin
@@ -18,7 +18,7 @@ a3-0b86c7fb.bin
 a4-5ddd4461.bin
 a5-61d096e0.bin
 a6-ab1cc384.bin
-a7-5e4e4ebb.bin
+a7-ff6d3b33.bin
 a8-470afe42.bin
 a9-8c7e803d.bin
 ab-9494728c.bin
@@ -946,7 +946,7 @@ s96-450dedb6.bin
 s97-bb128df7.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-035e3401.bin
+spiel-cf147414.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
