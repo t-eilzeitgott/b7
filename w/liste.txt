@@ -12,6 +12,7 @@ a19-3b495d47.bin
 a2-f97546c3.bin
 a20-4763b2eb.bin
 a21-39c03511.bin
+a22-6c4fd60c.bin
 a3-0b86c7fb.bin
 a4-5ddd4461.bin
 a5-61d096e0.bin
@@ -67,6 +68,7 @@ i19-8065ae4f.bin
 i2-30fb05c6.bin
 i20-f1a459b3.bin
 i21-e7dc11fc.bin
+i22-91a0a317.bin
 i3-5e295378.bin
 i4-7e733638.bin
 i5-70ce0e0f.bin
@@ -80,7 +82,7 @@ k1-faef5962.bin
 k10-57ddcdeb.bin
 k11-73101313.bin
 k2-0c2da395.bin
-k3-049d86a3.bin
+k3-b25fb34c.bin
 k4-de854c07.bin
 k41-c7522a21.bin
 k42-2b832d94.bin
@@ -937,7 +939,7 @@ s96-f892b1cb.bin
 s97-3fde86b2.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-54cf5e28.bin
+spiel-1d316b6e.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
