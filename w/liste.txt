@@ -944,7 +944,7 @@ s96-450dedb6.bin
 s97-bb128df7.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-15f2f62c.bin
+spiel-feffc4a6.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
@@ -956,4 +956,4 @@ t4-eabe7169.bin
 t6-e52332c5.bin
 t7-3980d2fd.bin
 t8-c397b672.bin
-z1-aaf581ad.bin
+z1-4b7affa5.bin
