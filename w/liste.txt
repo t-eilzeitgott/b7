@@ -496,7 +496,7 @@ s416-d898cc33.bin
 s417-39ca0e2d.bin
 s418-9917f92a.bin
 s419-dd692862.bin
-s42-20ec9c88.bin
+s42-e7f3b8c4.bin
 s420-16dce581.bin
 s421-87d1ff83.bin
 s422-7b12220a.bin
@@ -847,7 +847,7 @@ s735-1feae56c.bin
 s736-0e6d285b.bin
 s737-5244df27.bin
 s738-763e0ada.bin
-s739-91c82183.bin
+s739-80705276.bin
 s74-f79ac4c4.bin
 s740-e180d6a8.bin
 s741-c6d1f265.bin
@@ -954,7 +954,7 @@ s96-291c711b.bin
 s97-52cd42e7.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-35f61b75.bin
+spiel-885cce80.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
