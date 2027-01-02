@@ -947,7 +947,7 @@ s96-291c711b.bin
 s97-52cd42e7.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-baf90f41.bin
+spiel-1b22c3e0.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
