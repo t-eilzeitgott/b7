@@ -875,14 +875,14 @@ s760-205a6f1a.bin
 s761-2688290f.bin
 s762-6dbfb27f.bin
 s763-3a9de638.bin
-s764-c683f76b.bin
+s764-ebd6602d.bin
 s765-92b6ffac.bin
 s766-d93f561c.bin
 s767-1ad12d77.bin
 s768-5d13ad2e.bin
 s769-f5e34419.bin
 s77-d7b03735.bin
-s770-c26cc486.bin
+s770-6dff96f8.bin
 s771-7bc4b97f.bin
 s772-6fda334d.bin
 s773-237b26a0.bin
@@ -948,7 +948,7 @@ s96-291c711b.bin
 s97-52cd42e7.bin
 s98-b2d1d7c9.bin
 s99-c2f0b216.bin
-spiel-9c0f88b8.bin
+spiel-a4fb7876.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
