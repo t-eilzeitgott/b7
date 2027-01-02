@@ -987,7 +987,7 @@ s96-291c711b.bin
 s97-52cd42e7.bin
 s98-096950a5.bin
 s99-ce65ff3c.bin
-spiel-99dec529.bin
+spiel-bdff7d9e.bin
 t1-2e152319.bin
 t10-ecdb7863.bin
 t13-9cdf6287.bin
@@ -999,4 +999,4 @@ t4-eabe7169.bin
 t6-e52332c5.bin
 t7-3980d2fd.bin
 t8-c397b672.bin
-z1-26eb87d5.bin
+z1-41e9406f.bin
